@@ -7,92 +7,52 @@
 <meta name="description" content="라성에너지(주) — 재난방재시스템, 재난구조장비, 재난안전교육, 산림사업. 재난 막을 수 없다면 준비가 최선입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="assets/vendor/slick.css">
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/vendor/jquery.min.js" defer></script>
+<script src="assets/vendor/slick.min.js" defer></script>
+<script src="assets/auth.js" defer></script>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
 
-<!-- ===================== Top bar ===================== -->
-<div class="topbar">
-  <div class="wrap">
-    <div class="tb-left">EXPECT THE UNEXPECTED — 고객의 안전과 행복을 최고의 가치로 생각하는 기업</div>
-    <div class="tb-right">
-      <span>📞 054-853-5696</span>
-      <a href="#">회원가입</a>
-      <a href="#">로그인</a>
-      <a href="#" class="tb-search" aria-label="검색"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>검색</a>
-    </div>
-  </div>
-</div>
-
 <!-- ===================== Header ===================== -->
 <header class="hdr" id="header">
-  <div class="wrap nav">
+  <div class="hdr-inner">
     <a class="brand" href="#top" aria-label="에코폴 ECOPOLE 홈">
-      <img src="assets/logo_color.png" alt="ECOPOLE 에코폴 — 라성에너지(주)" class="brand-logo">
+      <img src="assets/logo_white.png" alt="ECOPOLE 에코폴 — 라성에너지(주)" class="brand-logo">
     </a>
-
-    <nav class="gnb">
-      <div class="gnb-item">
-        <a href="#products" class="gnb-top">재난방재시스템</a>
-        <div class="gnb-drop">
-          <a href="village-alert.html">마을재난비상경보시스템</a>
-          <a href="quake-alert.html">지진경보시스템</a>
-          <a href="quake-evac.html">지진대피시스템</a>
-          <a href="ai-watch.html">AI감시시스템</a>
-          <a href="social-disaster.html">사회재난시스템</a>
-        </div>
-      </div>
-      <div class="gnb-item">
-        <a href="rescue-equipment.html" class="gnb-top">재난구조장비</a>
-        <div class="gnb-drop">
-          <a href="rescue-equipment.html#eq1">비상응급구조장비</a>
-          <a href="rescue-equipment.html#eq2">재난비상구조키트</a>
-          <a href="rescue-equipment.html#eq3">지진간이헬멧</a>
-          <a href="rescue-equipment.html#eq4">구호물자창고</a>
-          <a href="rescue-robot.html">재난구조로봇</a>
-        </div>
-      </div>
-      <div class="gnb-item">
-        <a href="edu-system.html" class="gnb-top">재난안전교육</a>
-        <div class="gnb-drop">
-          <a href="edu-system.html">재난안전교육시스템</a>
-          <a href="edu-quake.html">지진안전교육프로그램</a>
-          <a href="edu-fire.html">화재안전교육프로그램</a>
-        </div>
-      </div>
-      <div class="gnb-item">
-        <a href="forest.html" class="gnb-top">산림사업</a>
-      </div>
-      <div class="gnb-item">
-        <a href="about.html" class="gnb-top">회사소개</a>
-        <div class="gnb-drop">
-          <a href="about.html#about1">인사말</a>
-          <a href="about.html#about2">사업분야</a>
-          <a href="about.html#about3">연혁</a>
-          <a href="about.html#about5">인증ㆍ특허</a>
-          <a href="about.html#about6">오시는길</a>
-        </div>
-      </div>
-      <div class="gnb-item">
-        <a href="notice.html" class="gnb-top">고객센터</a>
-        <div class="gnb-drop">
-          <a href="notice.html">공지사항</a>
-          <a href="qa.html">온라인문의</a>
-          <a href="as.html">A/S 문의</a>
-          <a href="#cases">시공사례</a>
-          <a href="info.html">자료실</a>
-        </div>
-      </div>
+    <nav class="gnb" aria-label="주 메뉴">
+      <a href="#products" class="gnb-top" data-sub="0">재난방재시스템</a>
+      <a href="rescue-equipment.html" class="gnb-top" data-sub="1">재난구조장비</a>
+      <a href="edu-system.html" class="gnb-top" data-sub="2">재난안전교육</a>
+      <a href="forest.html" class="gnb-top" data-sub="3">산림사업</a>
+      <a href="about.html" class="gnb-top" data-sub="4">회사소개</a>
+      <a href="notice.html" class="gnb-top" data-sub="5">고객센터</a>
     </nav>
-
-    <div class="hdr-cta">
-      <a href="#contact" class="btn btn-line">오시는 길</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+    <ul class="hdr-btn">
+      <li class="hdr-user"><a href="login.html" class="hdr-ico hdr-login" aria-label="로그인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-3.8 4.3-5.5 8-5.5s6.8 1.7 8 5.5"/></svg></a></li>
+      <li><button type="button" class="hdr-ico hdr-search-btn" aria-label="검색" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20.5 20.5l-5.2-5.2"/></svg></button></li>
+    </ul>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기"><span></span><span></span></button>
+  </div>
+  <div class="hdr-gsnb">
+    <div class="hdr-gsnb-in">
+      <nav data-sub="0" aria-label="재난방재시스템"><a href="village-alert.html">마을재난비상경보시스템</a><a href="quake-alert.html">지진경보시스템</a><a href="quake-evac.html">지진대피시스템</a><a href="ai-watch.html">AI감시시스템</a><a href="social-disaster.html">사회재난시스템</a></nav>
+      <nav data-sub="1" aria-label="재난구조장비"><a href="rescue-equipment.html#eq1">비상응급구조장비</a><a href="rescue-equipment.html#eq2">재난비상구조키트</a><a href="rescue-equipment.html#eq3">지진간이헬멧</a><a href="rescue-equipment.html#eq4">구호물자창고</a><a href="rescue-robot.html">재난구조로봇</a></nav>
+      <nav data-sub="2" aria-label="재난안전교육"><a href="edu-system.html">재난안전교육시스템</a><a href="edu-quake.html">지진안전교육프로그램</a><a href="edu-fire.html">화재안전교육프로그램</a></nav>
+      <nav data-sub="4" aria-label="회사소개"><a href="about.html#about1">인사말</a><a href="about.html#about2">사업분야</a><a href="about.html#about3">연혁</a><a href="about.html#about5">인증ㆍ특허</a><a href="about.html#about6">오시는길</a></nav>
+      <nav data-sub="5" aria-label="고객센터"><a href="notice.html">공지사항</a><a href="qa.html">온라인문의</a><a href="as.html">A/S 문의</a><a href="#cases">시공사례</a><a href="info.html">자료실</a></nav>
     </div>
   </div>
+  <form class="hdr-search" role="search" onsubmit="return false">
+    <div class="hdr-search-form">
+      <input type="search" name="q" placeholder="검색어를 입력하세요" aria-label="검색어" autocomplete="off">
+      <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20.5 20.5l-5.2-5.2"/></svg></button>
+    </div>
+    <button type="button" class="hdr-search-close" aria-label="검색 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+    <div class="hdr-search-res" aria-live="polite"></div>
+  </form>
 </header>
 
 <!-- ===================== Hero ===================== -->
@@ -181,52 +141,46 @@
 </section>
 
 <!-- ===================== Cases ===================== -->
-<section class="sec cases" id="cases">
-  <div class="wrap">
-    <div class="cases-head reveal">
-      <div>
-        <span class="eyebrow">Reference</span>
-        <h2>시공사례</h2>
+<section class="cases" id="cases">
+  <div class="cs-inner">
+    <article class="cs-txt">
+      <h2 class="cs-tit">Reference</h2>
+      <p class="cs-stit">시공사례</p>
+      <a href="#" class="view-btn">시공사례 더보기</a>
+      <div class="cs-arrow">
+        <button type="button" class="cs-prev" aria-label="이전 사례"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="cs-next" aria-label="다음 사례"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>
       </div>
-      <div class="cases-nav">
-        <button class="cnav" id="casePrev" aria-label="이전 사례">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
-        </button>
-        <button class="cnav" id="caseNext" aria-label="다음 사례">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-      </div>
+    </article>
+
+    <div class="cs-list" id="caseList">
+      <a class="item" href="#">
+        <div class="item__img"><img src="assets/cases/c04.png" alt="" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RQS-SSNC</div></div>
+        <div class="item__txt"><p>경북교육청해양수련원</p><span>RQS-SSNC 지진비상경보기</span></div>
+      </a>
+      <a class="item" href="#">
+        <div class="item__img"><img src="assets/cases/c05.png" alt="" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RQS-SSNC</div></div>
+        <div class="item__txt"><p>경북교육청포항문화원</p><span>RQS-SSNC 지진비상경보기</span></div>
+      </a>
+      <a class="item" href="#">
+        <div class="item__img"><img src="assets/cases/c02.png" alt="" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RQS-SSNC</div></div>
+        <div class="item__txt"><p>영주선비도서관</p><span>RQS-SSNC 지진비상경보기</span></div>
+      </a>
+      <a class="item" href="#">
+        <div class="item__img"><img src="assets/cases/c03.png" alt="" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">비상구조용 간판</div></div>
+        <div class="item__txt"><p>경산여자고등학교</p><span>비상구조용 가변 간판</span></div>
+      </a>
+      <a class="item" href="#">
+        <div class="item__img"><img src="assets/cases/c01.png" alt="" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RQSS-200</div></div>
+        <div class="item__txt"><p>안동하회탈춤공연장</p><span>RQSS-200 지진비상경보기</span></div>
+      </a>
+      <a class="item" href="#">
+        <div class="item__img"><img src="assets/cases/c00.png" alt="" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RTS-500</div></div>
+        <div class="item__txt"><p>강원도 정선군 가리왕산</p><span>RTS-500 낙뢰비상 경보기</span></div>
+      </a>
     </div>
 
-    <div class="case-track reveal" id="caseTrack">
-      <a class="ccard" href="#">
-        <div class="ccard-img"><img src="assets/cases/c00.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RQS-SSNC</div></div>
-        <div class="ccard-cap"><span class="cat">지진비상경보기</span><h4>[경북교육청해양수련원] RQS-SSNC 지진비상경보기</h4><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="ccard" href="#">
-        <div class="ccard-img"><img src="assets/cases/c01.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RQS-SSNC</div></div>
-        <div class="ccard-cap"><span class="cat">지진비상경보기</span><h4>[경북교육청포항문화원] RQS-SSNC 지진비상경보기</h4><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="ccard" href="#">
-        <div class="ccard-img"><img src="assets/cases/c02.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RQS-SSNC</div></div>
-        <div class="ccard-cap"><span class="cat">지진비상경보기</span><h4>[영주선비도서관] RQS-SSNC 지진비상경보기</h4><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="ccard" href="#">
-        <div class="ccard-img"><img src="assets/cases/c03.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">비상구조용 간판</div></div>
-        <div class="ccard-cap"><span class="cat">비상구조용 간판</span><h4>[경산여자고등학교] 비상구조용 가변 간판</h4><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="ccard" href="#">
-        <div class="ccard-img"><img src="assets/cases/c04.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RQSS-200</div></div>
-        <div class="ccard-cap"><span class="cat">지진비상경보기</span><h4>[안동하회탈춤공연장] RQSS-200 지진비상경보기</h4><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="ccard" href="#">
-        <div class="ccard-img"><img src="assets/cases/c05.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ph" style="display:none">RTS-500</div></div>
-        <div class="ccard-cap"><span class="cat">낙뢰비상 경보기</span><h4>[강원도 정선군 가리왕산] RTS-500 낙뢰비상 경보기</h4><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-    </div>
-    <div class="cases-more reveal">
-      <a href="#" class="btn btn-line">시공사례 더보기</a>
-    </div>
+    <div class="cs-nav" id="caseNav" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -384,15 +338,21 @@
 
 <!-- ===================== Mobile drawer ===================== -->
 <div class="scrim" id="scrim"></div>
-<nav class="drawer" id="drawer">
-  <button class="close" id="drawerClose" aria-label="닫기">×</button>
-  <a href="#products">재난방재시스템</a>
-  <a href="rescue-equipment.html">재난구조장비</a>
-  <a href="edu-system.html">재난안전교육</a>
-  <a href="forest.html">산림사업</a>
-  <a href="about.html">회사소개</a>
-  <a href="notice.html">고객센터</a>
-  <a href="#contact" class="btn btn-primary">오시는 길</a>
+<nav class="drawer" id="drawer" aria-label="전체 메뉴">
+  <button type="button" class="close" id="drawerClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <ol class="drawer-menu">
+    <li class="has-sub"><button type="button" class="d1" aria-expanded="false">재난방재시스템</button>
+      <div class="d2"><div class="d2-in"><a href="village-alert.html">마을재난비상경보시스템</a><a href="quake-alert.html">지진경보시스템</a><a href="quake-evac.html">지진대피시스템</a><a href="ai-watch.html">AI감시시스템</a><a href="social-disaster.html">사회재난시스템</a></div></div></li>
+    <li class="has-sub"><button type="button" class="d1" aria-expanded="false">재난구조장비</button>
+      <div class="d2"><div class="d2-in"><a href="rescue-equipment.html#eq1">비상응급구조장비</a><a href="rescue-equipment.html#eq2">재난비상구조키트</a><a href="rescue-equipment.html#eq3">지진간이헬멧</a><a href="rescue-equipment.html#eq4">구호물자창고</a><a href="rescue-robot.html">재난구조로봇</a></div></div></li>
+    <li class="has-sub"><button type="button" class="d1" aria-expanded="false">재난안전교육</button>
+      <div class="d2"><div class="d2-in"><a href="edu-system.html">재난안전교육시스템</a><a href="edu-quake.html">지진안전교육프로그램</a><a href="edu-fire.html">화재안전교육프로그램</a></div></div></li>
+    <li><a class="d1" href="forest.html">산림사업</a></li>
+    <li class="has-sub"><button type="button" class="d1" aria-expanded="false">회사소개</button>
+      <div class="d2"><div class="d2-in"><a href="about.html#about1">인사말</a><a href="about.html#about2">사업분야</a><a href="about.html#about3">연혁</a><a href="about.html#about5">인증ㆍ특허</a><a href="about.html#about6">오시는길</a></div></div></li>
+    <li class="has-sub"><button type="button" class="d1" aria-expanded="false">고객센터</button>
+      <div class="d2"><div class="d2-in"><a href="notice.html">공지사항</a><a href="qa.html">온라인문의</a><a href="as.html">A/S 문의</a><a href="#cases">시공사례</a><a href="info.html">자료실</a></div></div></li>
+  </ol>
 </nav>
 
 <!-- ===================== Line cursor (crosshair, towards.co.kr형) ===================== -->
@@ -461,23 +421,6 @@
     }
     const rio=new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting) sweep(e.target); }), {threshold:0, rootMargin:'0px 0px -60px 0px'});
     rules.forEach(r=>rio.observe(r));   // unobserve 없음 → 다시 보일 때마다 재생
-  })();
-
-  // 시공사례 가로 캐러셀 — 좌우 화살표로 옆으로 스크롤, 끝에서 화살표 비활성
-  (function(){
-    const track=document.getElementById('caseTrack');
-    if(!track) return;
-    const prev=document.getElementById('casePrev'), next=document.getElementById('caseNext');
-    const step=()=>{ const c=track.querySelector('.ccard'); return (c?c.getBoundingClientRect().width:320)+24; };
-    prev&&prev.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
-    next&&next.addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));
-    function upd(){
-      const max=track.scrollWidth-track.clientWidth-2;
-      if(prev) prev.disabled=track.scrollLeft<=2;
-      if(next) next.disabled=track.scrollLeft>=max;
-    }
-    track.addEventListener('scroll',upd,{passive:true});
-    addEventListener('resize',upd); upd();
   })();
 
   // hero 슬라이더 — 문구 + 배경 영상이 함께 전환 (문구별 매칭 영상, 자동 넘김/호버 일시정지)

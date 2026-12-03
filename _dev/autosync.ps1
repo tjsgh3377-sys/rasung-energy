@@ -26,6 +26,8 @@ $Root = [System.IO.Path]::GetFullPath((Join-Path $DevDir '..')).TrimEnd('\', '/'
 $StatusFile = Join-Path $DevDir 'sync-status.json'
 $LogFile = Join-Path $DevDir 'autosync.log'
 $MsgFile = Join-Path $DevDir '.commitmsg.txt'
+$HoldFile = Join-Path $DevDir 'sync-hold.txt'      # first line 'hold' = do not commit / push (waiting for approval)
+$NextMsgFile = Join-Path $DevDir 'next-commit.txt'  # optional message for the next commit (used once)
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $env:GIT_TERMINAL_PROMPT = '0'
 
@@ -174,6 +176,11 @@ function Sync-Now {
 	if ($names.Count -gt 3) { $head += " 외 $($names.Count - 3)개" }
 	$msg = "자동 동기화: $head`n`n" + (($names | ForEach-Object { "- $_" }) -join "`n") +
 		"`n`n(_dev/autosync.ps1 · " + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ")`n"
+	if (Test-Path -LiteralPath $NextMsgFile -PathType Leaf) {
+		$custom = [System.IO.File]::ReadAllText($NextMsgFile, [System.Text.Encoding]::UTF8).Trim([char]0xFEFF, ' ', "`t", "`r", "`n")
+		if ($custom) { $msg = $custom + "`n" }
+		Remove-Item -LiteralPath $NextMsgFile -ErrorAction SilentlyContinue
+	}
 	[System.IO.File]::WriteAllText($MsgFile, $msg, $Utf8NoBom)
 	$o = G commit -q -F $MsgFile
 	Remove-Item -LiteralPath $MsgFile -ErrorAction SilentlyContinue
@@ -217,6 +224,20 @@ Log "auto sync started ($Remote, $Branch)" 'Green'
 while ($true) {
 	try {
 		if ($script:Paused) { Write-StatusFile; Start-Sleep -Seconds 5; continue }
+		# approval gate: while _dev/sync-hold.txt says 'hold', nothing is committed or pushed
+		$hold = $false
+		if (Test-Path -LiteralPath $HoldFile -PathType Leaf) {
+			$h = [System.IO.File]::ReadAllText($HoldFile, [System.Text.Encoding]::UTF8)
+			if ($h.TrimStart([char]0xFEFF, ' ', "`t", "`r", "`n").ToLower().StartsWith('hold')) { $hold = $true }
+		}
+		if ($hold) {
+			if ($script:Info.state -ne 'paused') { Log 'on hold (_dev/sync-hold.txt) - waiting for approval' 'Yellow' }
+			$n = @(G status --porcelain --untracked-files=all).Count
+			$script:Info.pending = $n
+			Set-Status 'paused' "승인 대기 — 자동 푸시 보류 중 (변경 $n 건, 올라가지 않음)"
+			$lastSig = ''
+			Start-Sleep -Seconds 5; continue
+		}
 		$busy = Test-Busy
 		if ($busy) {
 			Set-Status 'paused' "Git 작업이 진행 중이라 잠시 기다립니다 ($busy)"

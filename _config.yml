@@ -1,9 +1,11 @@
 # GitHub Pages 설정
 #  · admin/          = 보고용 관리자 (읽기 전용, 정적) — 그대로 내보낸다
 #  · _hosting-admin/ = 호스팅에 올릴 PHP 관리자 (정적 호스팅에서는 소스가 노출되므로 제외)
+#  · _hosting-member/ = 호스팅에 올릴 PHP 회원 API (같은 이유로 제외)
 #  · _admin/         = 담당자 PC용 관리자
 exclude:
   - _hosting-admin
+  - _hosting-member
   - _admin
   - serve.ps1
   - README.md

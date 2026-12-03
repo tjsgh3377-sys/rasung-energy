@@ -20,3 +20,10 @@ _dev/git-check.txt
 _dev/sync-status.json
 _dev/autosync.log
 _dev/.commitmsg.txt
+_dev/sync-hold.txt
+_dev/next-commit.txt
+
+# 회원 API — 설정(앱 키) · 회원 자료는 올리지 않는다
+_hosting-member/config.php
+_hosting-member/data/*
+!_hosting-member/data/.htaccess
