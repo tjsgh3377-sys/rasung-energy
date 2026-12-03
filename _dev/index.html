@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>라성에너지 — 개발용 미리보기</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{display:flex;flex-direction:column;background:#2a3142;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:13px;color:#fff}
+  header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#1d2433}
+  header strong{margin-right:6px;color:#ffd24a}
+  select,button,a.btn{font:inherit;color:#fff;background:#2e3850;border:1px solid #4a5674;border-radius:7px;padding:7px 10px;cursor:pointer;text-decoration:none}
+  button.on{background:#ff5a3c;border-color:#ff5a3c}
+  .sp{flex:1}
+  #size{color:#aab3c4;font-size:12px}
+  #sync{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;background:#232b3d;border:1px solid #3a4560;color:#cfd6e4;font-size:12px;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}
+  #sync i{width:8px;height:8px;border-radius:50%;background:#7a8598;flex:none}
+  #sync.ok i{background:#3ccf7a}#sync.pending i,#sync.syncing i{background:#ffd24a}#sync.error i,#sync.paused i{background:#ff5a3c}
+  main{flex:1;min-height:0;display:flex;justify-content:center;padding:0;overflow:auto}
+  main.framed{padding:14px}
+  iframe{border:0;background:#fff;width:100%;height:100%;flex:none}
+  main.framed iframe{border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+<header>
+  <strong>개발용 미리보기</strong>
+  <select id="page" aria-label="페이지"></select>
+  <button data-w="0" class="on">PC (전체 폭)</button>
+  <button data-w="1280">1280</button>
+  <button data-w="1024">1024</button>
+  <button data-w="820">태블릿 820</button>
+  <button data-w="390">모바일 390</button>
+  <button data-w="360">모바일 360</button>
+  <span id="size"></span>
+  <span class="sp"></span>
+  <span id="sync" title="GitHub 자동 동기화 상태"><i></i><span>GitHub 동기화 확인 중…</span></span>
+  <button id="reload">새로고침</button>
+  <a class="btn" id="open" target="_blank" rel="noopener">새 탭으로 열기</a>
+</header>
+<main id="stage"><iframe id="view" title="미리보기"></iframe></main>
+<script>
+(function () {
+  var PAGES = [
+    ['index.html', '메인'],
+    ['village-alert.html', '재난방재 · 마을재난비상경보시스템'],
+    ['quake-alert.html', '재난방재 · 지진경보시스템'],
+    ['quake-evac.html', '재난방재 · 지진대피시스템'],
+    ['ai-watch.html', '재난방재 · AI감시시스템'],
+    ['social-disaster.html', '재난방재 · 사회재난시스템'],
+    ['rescue-equipment.html', '재난구조장비'],
+    ['rescue-robot.html', '재난구조로봇'],
+    ['edu-system.html', '교육 · 재난안전교육시스템'],
+    ['edu-quake.html', '교육 · 지진안전교육프로그램'],
+    ['edu-fire.html', '교육 · 화재안전교육프로그램'],
+    ['forest.html', '산림사업'],
+    ['about.html', '회사소개'],
+    ['notice.html', '고객센터 · 공지사항'],
+    ['qa.html', '고객센터 · 온라인문의'],
+    ['as.html', '고객센터 · A/S 문의'],
+    ['info.html', '고객센터 · 자료실']
+  ];
+  var sel = document.getElementById('page'), view = document.getElementById('view'),
+      stage = document.getElementById('stage'), size = document.getElementById('size'),
+      open = document.getElementById('open');
+  PAGES.forEach(function (p) {
+    var o = document.createElement('option'); o.value = p[0]; o.textContent = p[1] + '  —  ' + p[0]; sel.appendChild(o);
+  });
+
+  var start = 'index.html', width = 0;
+  try { start = sessionStorage.getItem('devview.page') || start; width = parseInt(sessionStorage.getItem('devview.w') || '0', 10) || 0; } catch (e) {}
+
+  function setPage(p) { view.src = '/' + p; }
+  function mark(p) {
+    var known = PAGES.some(function (x) { return x[0] === p; });
+    if (known) sel.value = p;
+    open.href = '/' + p;
+    try { sessionStorage.setItem('devview.page', p); } catch (e) {}
+  }
+  function setWidth(w) {
+    width = w;
+    stage.className = w ? 'framed' : '';
+    view.style.width = w ? w + 'px' : '100%';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-w]'), function (b) {
+      b.className = (parseInt(b.getAttribute('data-w'), 10) === w) ? 'on' : '';
+    });
+    try { sessionStorage.setItem('devview.w', String(w)); } catch (e) {}
+    showSize();
+  }
+  function showSize() { size.textContent = view.clientWidth + ' × ' + view.clientHeight + 'px'; }
+
+  sel.addEventListener('change', function () { setPage(sel.value); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-w]'), function (b) {
+    b.addEventListener('click', function () { setWidth(parseInt(b.getAttribute('data-w'), 10)); });
+  });
+  document.getElementById('reload').addEventListener('click', function () {
+    try { view.contentWindow.location.reload(); } catch (e) { view.src = view.src; }
+  });
+  window.addEventListener('message', function (e) { if (e.data && e.data.devnotePage) mark(e.data.devnotePage); });
+  window.addEventListener('resize', showSize);
+
+  setWidth(width); mark(start); setPage(start);
+
+  // ---- GitHub 자동 동기화 상태 (_dev/autosync.ps1 가 sync-status.json 에 기록) ----
+  var syncEl = document.getElementById('sync'), syncTxt = syncEl.querySelector('span');
+  function hhmm(iso) { var d = new Date(iso); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function pollSync() {
+    fetch('/_dev/sync-status.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (s) {
+      if (!s.beat || (Date.now() - new Date(s.beat).getTime()) > 60 * 1000) throw 0;   // 창이 닫힘
+      syncEl.className = s.state;
+      var t = 'GitHub · ' + (s.message || s.state);
+      if (s.state === 'ok' && s.lastPush) t = 'GitHub · 마지막 푸시 ' + hhmm(s.lastPush) + ' (' + s.lastCommit + ')';
+      syncTxt.textContent = t;
+      syncEl.title = (s.remote || '') + ' · ' + (s.branch || '') + '\n' + (s.message || '');
+    }).catch(function () {
+      syncEl.className = 'error';
+      syncTxt.textContent = 'GitHub 자동 동기화 꺼짐 — _dev\\작업 시작.cmd 실행';
+    });
+  }
+  pollSync(); setInterval(pollSync, 4000);
+})();
+</script>
+</body>
+</html>

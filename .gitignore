@@ -13,3 +13,10 @@ _hosting-admin/data/inquiries.php
 _hosting-admin/data/lockout.php
 _hosting-admin/backups/*
 !_hosting-admin/backups/.htaccess
+
+# 개발용 미리보기 주석 (_dev) — 작업 메모라 올리지 않는다
+_dev/annotations.json
+_dev/git-check.txt
+_dev/sync-status.json
+_dev/autosync.log
+_dev/.commitmsg.txt
