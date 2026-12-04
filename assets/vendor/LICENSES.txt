@@ -1,3 +1,4 @@
 jQuery 3.7.1 — MIT License — https://jquery.com
 slick-carousel 1.8.1 (Ken Wheeler) — MIT License — https://github.com/kenwheeler/slick
 Feather Icons (아이콘 일부) — MIT License — https://feathericons.com
+Lucide (아이콘 일부) — ISC License — https://lucide.dev

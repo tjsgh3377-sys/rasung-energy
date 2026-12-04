@@ -344,7 +344,7 @@
 })();
 
 /* ===========================================================
-   2026-12-04 — 스크롤 모션 · 내부 페이지 카테고리 내비 · 회사소개 탭/연혁
+   2026-12-04 — 스크롤 모션 · 내부 페이지 카테고리 탭 · 회사소개 탭/연혁 · 기업소개 물결 배경
    =========================================================== */
 (function () {
   'use strict';
@@ -376,8 +376,8 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  // ---------------------------------------------------------------- 내부 페이지 : 홈 · 1차 · 2차 메뉴 (헤더 메뉴에서 만든다)
-  function initLnb() {
+  // ---------------------------------------------------------------- 내부 페이지 : 회사소개 탭과 같은 카테고리 탭 (헤더 2차 메뉴에서 만든다)
+  function initCatNav() {
     var hero = document.querySelector('.subpage-hero');
     var hdr = document.getElementById('header');
     if (!hero || !hdr) return;
@@ -385,7 +385,7 @@
     var eb = hero.querySelector('.eyebrow'), h1 = hero.querySelector('h1');
     if (eb && h1 && eb.textContent.trim() === h1.textContent.trim()) hero.classList.add('same-tit');
 
-    if (document.querySelector('.about-nav') || document.querySelector('.lnb')) return;   // 회사소개는 탭을 쓴다
+    if (document.querySelector('.about-nav')) return;   // 회사소개는 자체 탭을 쓴다
     var tops = arr(hdr.querySelectorAll('.gnb-top'));
     if (!tops.length) return;
 
@@ -420,62 +420,34 @@
     }
     if (g < 0) return;
 
-    function menu(cls, label, items, cur) {
-      var box = document.createElement('div');
-      box.className = 'lnb-menu ' + cls;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'lnb-cur';
-      btn.setAttribute('aria-expanded', 'false');
-      btn.textContent = label;
-      var drop = document.createElement('div');
-      drop.className = 'lnb-drop';
-      items.forEach(function (it, i) {
-        var a = document.createElement('a');
-        a.href = it.href;
-        a.textContent = it.label;
-        if (i === cur) a.className = 'on';
-        drop.appendChild(a);
-      });
-      box.appendChild(btn);
-      box.appendChild(drop);
-      return box;
-    }
+    if (!groups[g].subs.length) return;
 
-    var nav = document.createElement('nav');
-    nav.className = 'lnb';
-    nav.setAttribute('aria-label', '카테고리 내비게이션');
+    var nav = document.createElement('div');
+    nav.className = 'about-nav cat-nav';
     var wrap = document.createElement('div');
     wrap.className = 'wrap';
-    var home = document.createElement('a');
-    home.className = 'lnb-home';
-    var brand = hdr.querySelector('.brand');
-    home.href = brand ? brand.getAttribute('href') : 'index.html';
-    home.setAttribute('aria-label', '홈');
-    home.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/></svg>';
-    wrap.appendChild(home);
-    wrap.appendChild(menu('d1', groups[g].label, groups, g));
-    if (groups[g].subs.length) wrap.appendChild(menu('d2', s >= 0 ? groups[g].subs[s].label : (h1 ? h1.textContent.trim() : groups[g].label), groups[g].subs, s));
+    groups[g].subs.forEach(function (sb, i) {
+      var a = document.createElement('a');
+      a.href = sb.href;
+      a.textContent = sb.label;
+      if (i === s) { a.className = 'active'; a.setAttribute('aria-current', 'page'); }
+      wrap.appendChild(a);
+    });
     nav.appendChild(wrap);
     hero.parentNode.insertBefore(nav, hero.nextSibling);
 
-    function closeAll(except) {
-      arr(nav.querySelectorAll('.lnb-menu.open')).forEach(function (m) {
-        if (m === except) return;
-        m.classList.remove('open');
-        m.querySelector('.lnb-cur').setAttribute('aria-expanded', 'false');
+    // 같은 페이지 안 이동(#eq1 등)은 누른 탭에 표시를 옮긴다
+    wrap.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a || fileOf(a.getAttribute('href')) !== here || !hashOf(a.getAttribute('href'))) return;
+      arr(wrap.children).forEach(function (x) {
+        x.classList.toggle('active', x === a);
+        if (x === a) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current');
       });
-    }
-    nav.addEventListener('click', function (e) {
-      var btn = e.target.closest('.lnb-cur');
-      if (!btn) { if (e.target.closest('.lnb-drop a')) closeAll(); return; }
-      var m = btn.parentNode, on = !m.classList.contains('open');
-      closeAll(m);
-      m.classList.toggle('open', on);
-      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
     });
-    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) closeAll(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    // 좁은 화면 : 현재 탭이 보이도록 가로 위치를 맞춘다
+    var cur = wrap.querySelector('.active');
+    if (cur && wrap.scrollWidth > wrap.clientWidth) wrap.scrollLeft = cur.offsetLeft - (wrap.clientWidth - cur.offsetWidth) / 2;
   }
 
   // ---------------------------------------------------------------- 회사소개 : 탭 전환 (주소의 #about1~6 과 연결)
@@ -508,6 +480,7 @@
         if (scroll === 'always' || window.pageYOffset > top) window.scrollTo(0, top);
       }
       if (onPanelShown) onPanelShown();
+      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
     }
     links.forEach(function (a) {
       a.addEventListener('click', function (e) {
@@ -554,9 +527,125 @@
     ask();
   }
 
+  // ---------------------------------------------------------------- 기술 파도 : 원근감 있는 격자 면이 하단에서 천천히 일렁인다
+  //   canvas.band-waves 마다 하나씩. 가까운 줄은 굵고 흐리게, 초점 거리의 줄은 가늘고 밝게, 먼 줄은 어둠 속으로 사라진다.
+  function initBandWaves() {
+    arr(document.querySelectorAll('canvas.band-waves')).forEach(function (cv) {
+      if (!cv.getContext) return;
+      var ctx = cv.getContext('2d');
+      var host = cv.closest('.band, .gr-visual') || cv.parentNode;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var horizon = parseFloat(cv.getAttribute('data-horizon')) || .5;      // 수평선 높이(0~1)
+      var W = 0, H = 0, raf = null, vis = false, last = 0, tt = 0;
+      var D = .21, ROWS = 40, ZN = 1.05, CAM = 1.02, ZFOC = 2.7, FLOW = .055;   // 격자 한 칸 · 줄 수 · 맨 앞 거리 · 눈높이 · 초점 거리 · 앞으로 흘러오는 속도
+
+      function size() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function hgt(x, z, t) {
+        return .40 * Math.sin(x * .58 + t * .42) * Math.cos(z * .46 - t * .30)
+             + .22 * Math.sin(x * .25 - z * .33 + t * .24)
+             + .06 * Math.sin(x * 1.4 + z * .8 - t * .5);
+      }
+      function draw(ts) {
+        raf = null;
+        if (last) tt += Math.min(.05, (ts - last) / 1000);
+        last = ts;
+        if (!W || !H) return;
+        var hy = H * horizon, f = (H - hy) * 1.08, cx = W / 2;
+        var flow = tt * FLOW, off = flow % D, ZFAR = ZN + (ROWS - 1) * D;
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineJoin = 'round';
+
+        // 초점 거리에 깔리는 옅은 빛
+        var g = ctx.createLinearGradient(0, hy - (H - hy) * .22, 0, H);
+        g.addColorStop(0, 'rgba(0,135,188,0)');
+        g.addColorStop(.3, 'rgba(0,135,188,.2)');
+        g.addColorStop(.6, 'rgba(0,135,188,.08)');
+        g.addColorStop(1, 'rgba(0,135,188,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, hy - (H - hy) * .22, W, (H - hy) * 1.22);
+
+        var prev = null, prevHalf = 0;
+        for (var j = ROWS; j >= 0; j--) {
+          var z = ZN + j * D - off;
+          if (z < ZN * .8) continue;
+          var s = f / z;
+          var half = Math.min(110, Math.ceil((W / 2 + 140) / (D * s)));
+          var pts = new Array((half * 2 + 1) * 3), n = 0;
+          for (var i = -half; i <= half; i++) {
+            var x = i * D, y = hgt(x, z + flow, tt);
+            pts[n++] = cx + x * s; pts[n++] = hy + (CAM - y) * s; pts[n++] = y;
+          }
+          // 깊이에 따른 밝기 · 굵기 : 초점 거리에서 가장 또렷, 앞은 굵고 흐리게, 뒤는 어둠 속으로
+          var near = z < ZFOC ? Math.max(0, (z - ZN * .8) / (ZFOC - ZN * .8)) : 1;
+          var far = z > ZFOC ? Math.max(0, 1 - (z - ZFOC) / (ZFAR - ZFOC)) : 1;
+          var focus = Math.exp(-Math.pow((z - ZFOC) / 1.25, 2));
+          var alpha = z < ZFOC ? .16 + .5 * near * near : .05 + .62 * Math.pow(far, 1.7);
+          var edge = Math.min(1, (ZN + ROWS * D - z) / (D * 3));                // 맨 뒷줄이 툭 나타나지 않게
+          alpha *= edge;
+          ctx.lineWidth = z < ZFOC ? 1 + (1 - near) * 3.4 : 1;
+          ctx.strokeStyle = 'rgba(' + (focus > .35 ? '76,196,245' : '0,135,188') + ',' + Math.min(.85, alpha).toFixed(3) + ')';
+          ctx.beginPath();
+          for (var p = 0; p < n; p += 3) { if (p) ctx.lineTo(pts[p], pts[p + 1]); else ctx.moveTo(pts[p], pts[p + 1]); }
+          if (prev) {                                                           // 앞뒤 줄을 잇는 세로선
+            var m = Math.min(half, prevHalf);
+            for (i = -m; i <= m; i++) {
+              var a = (i + prevHalf) * 3, b = (i + half) * 3;
+              ctx.moveTo(prev[a], prev[a + 1]); ctx.lineTo(pts[b], pts[b + 1]);
+            }
+          }
+          ctx.stroke();
+          // 교차점의 빛 알갱이 — 물마루(높은 곳)일수록 밝다
+          if (alpha > .12) {
+            var r = z < ZFOC ? 1 + (1 - near) * 2.8 : .6 + focus * .9;
+            for (p = 0; p < n; p += 3) {
+              var up = pts[p + 2] * 1.7 + .3;
+              if (up < .2) continue;
+              ctx.fillStyle = 'rgba(226,243,251,' + Math.min(.95, alpha * up * 1.6).toFixed(3) + ')';
+              ctx.beginPath(); ctx.arc(pts[p], pts[p + 1], r, 0, 6.2832); ctx.fill();
+            }
+          }
+          prev = pts; prevHalf = half;
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        if (vis && !still) raf = requestAnimationFrame(draw);
+      }
+      function ask() { if (raf == null) raf = requestAnimationFrame(draw); }
+      size();
+      window.addEventListener('resize', function () { size(); ask(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          vis = es[0].isIntersecting; last = 0;
+          if (vis) { if (!W || !H) size(); ask(); }
+        }, { rootMargin: '80px 0px' }).observe(host);
+      } else { vis = true; }
+      ask();
+    });
+  }
+
+  // ---------------------------------------------------------------- 내부 페이지 이미지 규격
+  //   모든 본문 이미지는 같은 폭(CSS --img-w)으로 맞춘다. 원본이 그 폭의 2/3 보다 작으면 억지로 늘리지 않고,
+  //   같은 폭의 틀 안에 원본 크기로 가운데 놓는다(.img-s, --nw = 원본 폭).
+  function initBodyImages() {
+    arr(document.querySelectorAll('.sub-body > img')).forEach(function (im) {
+      function fit() {
+        if (!im.naturalWidth) return;
+        if (im.naturalWidth < 620) { im.style.setProperty('--nw', im.naturalWidth + 'px'); im.classList.add('img-s'); }
+      }
+      if (im.complete) fit(); else im.addEventListener('load', fit);
+    });
+  }
+
   ready(function () {
     initReveal();
-    initLnb();
+    initBodyImages();
+    initBandWaves();
+    initCatNav();
     initTimeline();
     initAboutTabs();
   });
