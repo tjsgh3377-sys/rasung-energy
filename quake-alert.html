@@ -126,17 +126,6 @@
   </ol>
 </nav>
 
-<div class="cursor-cross" id="cursorCross" aria-hidden="true">
-  <span class="cc-h"></span>
-  <span class="cc-v"></span>
-  <div class="cc-ring-wrap">
-    <svg class="cc-ring" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-      <defs><path id="ccPath" fill="none" d="M100,50 a50,50 0 1,1 -0.01,0"/></defs>
-      <text><textPath href="#ccPath" startOffset="0">DISASTER WARNING SYSTEM • </textPath></text>
-    </svg>
-  </div>
-</div>
-
 <script>
   const header=document.getElementById('header');
   addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>10));
@@ -147,18 +136,6 @@
   document.getElementById('drawerClose').onclick=close;
   scrim.onclick=close;
   drawer.querySelectorAll('a').forEach(a=>a.onclick=close);
-  (function(){
-    if(!matchMedia('(pointer:fine)').matches) return;
-    const cross=document.getElementById('cursorCross'); if(!cross) return;
-    const h=cross.querySelector('.cc-h'), v=cross.querySelector('.cc-v'), ring=cross.querySelector('.cc-ring-wrap');
-    let x=innerWidth/2, y=innerHeight/2, raf=null;
-    function draw(){ h.style.transform='translateY('+y+'px)'; v.style.transform='translateX('+x+'px)';
-      if(ring) ring.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'; raf=null; }
-    addEventListener('mousemove',e=>{ x=e.clientX; y=e.clientY; if(raf==null) raf=requestAnimationFrame(draw); }, {passive:true});
-    addEventListener('mouseleave',()=>cross.classList.add('is-out'));
-    addEventListener('mouseenter',()=>cross.classList.remove('is-out'));
-    draw();
-  })();
 </script>
 </body>
 </html>

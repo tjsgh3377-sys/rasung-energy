@@ -162,7 +162,7 @@
     var res = search && search.querySelector('.hdr-search-res');
     var hover = false, open = false, shown = -1;
 
-    function sync() { hdr.classList.toggle('active', hover || open || window.pageYOffset > 0); }
+    function sync() { hdr.classList.toggle('active', hover || open || window.pageYOffset > 0 || !!(search && search.classList.contains('open'))); }
 
     function show(i) {
       var has = false;
@@ -234,6 +234,8 @@
     }
     function setSearch(on) {
       search.classList.toggle('open', on);
+      hdr.classList.toggle('search-open', on);
+      sync();
       sbtn.setAttribute('aria-expanded', on ? 'true' : 'false');
       if (on) { input.focus(); } else { input.value = ''; res.textContent = ''; }
     }
@@ -250,6 +252,7 @@
       if (e.key === 'Escape' && search.classList.contains('open')) { setSearch(false); sbtn.focus(); }
     });
     res.addEventListener('click', function (e) { if (e.target.closest('a')) setSearch(false); });
+    search.addEventListener('click', function (e) { if (e.target === search) setSearch(false); });   // 어두운 바탕을 누르면 닫힘
   }
 
   // ---------------------------------------------------------------- 모바일 전체 메뉴 (2단 아코디언)
@@ -337,5 +340,224 @@
     initDrawer();
     initHeroChars();
     initCases();
+  });
+})();
+
+/* ===========================================================
+   2026-12-04 — 스크롤 모션 · 내부 페이지 카테고리 내비 · 회사소개 탭/연혁
+   =========================================================== */
+(function () {
+  'use strict';
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+  function arr(list) { return [].slice.call(list); }
+
+  // ---------------------------------------------------------------- [data-rv] : 화면에 들어오면 .in
+  function initReveal() {
+    var els = arr(document.querySelectorAll('[data-rv], .band-tit'));
+    if (!els.length) return;
+    // 기업소개 타이틀은 <br> 기준으로 줄을 나눠 한 줄씩 올린다
+    arr(document.querySelectorAll('.band-tit')).forEach(function (h) {
+      var lines = h.innerHTML.split(/<br\s*\/?>/i);
+      h.innerHTML = lines.map(function (t) { return '<span class="ln"><span>' + t.trim() + '</span></span>'; }).join('');
+    });
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    document.documentElement.classList.add('js-rv');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // ---------------------------------------------------------------- 내부 페이지 : 홈 · 1차 · 2차 메뉴 (헤더 메뉴에서 만든다)
+  function initLnb() {
+    var hero = document.querySelector('.subpage-hero');
+    var hdr = document.getElementById('header');
+    if (!hero || !hdr) return;
+
+    var eb = hero.querySelector('.eyebrow'), h1 = hero.querySelector('h1');
+    if (eb && h1 && eb.textContent.trim() === h1.textContent.trim()) hero.classList.add('same-tit');
+
+    if (document.querySelector('.about-nav') || document.querySelector('.lnb')) return;   // 회사소개는 탭을 쓴다
+    var tops = arr(hdr.querySelectorAll('.gnb-top'));
+    if (!tops.length) return;
+
+    function fileOf(href) { var a = document.createElement('a'); a.href = href; return a.pathname.replace(/^.*\//, '') || 'index.html'; }
+    function hashOf(href) { var i = href.indexOf('#'); return i < 0 ? '' : href.slice(i); }
+    var here = location.pathname.replace(/^.*\//, '') || 'index.html';
+    var crumb = (hero.querySelector('.crumb') || {}).textContent || '';
+    var parts = crumb.split('·').map(function (t) { return t.trim(); });
+
+    var groups = tops.map(function (t) {
+      var nav = hdr.querySelector('.hdr-gsnb nav[data-sub="' + t.getAttribute('data-sub') + '"]');
+      return {
+        label: t.textContent.trim(), href: t.getAttribute('href'),
+        subs: nav ? arr(nav.querySelectorAll('a')).map(function (a) { return { label: a.textContent.trim(), href: a.getAttribute('href') }; }) : []
+      };
+    });
+
+    // 지금 페이지가 어느 메뉴인지 : ① 주소+해시 ② 주소 ③ 1차 메뉴 주소 ④ 상단 경로 글자
+    var g = -1, s = -1;
+    function find(test) {
+      if (g >= 0) return;
+      groups.some(function (gr, gi) {
+        return gr.subs.some(function (sb, si) { if (test(sb)) { g = gi; s = si; return true; } return false; });
+      });
+    }
+    find(function (sb) { return fileOf(sb.href) === here && hashOf(sb.href) && hashOf(sb.href) === location.hash; });
+    find(function (sb) { return fileOf(sb.href) === here && here !== 'index.html'; });
+    if (g < 0) groups.some(function (gr, gi) { if (fileOf(gr.href) === here && here !== 'index.html') { g = gi; return true; } return false; });
+    if (g < 0) {
+      groups.some(function (gr, gi) { if (parts.indexOf(gr.label) > 0) { g = gi; return true; } return false; });
+      if (g >= 0) groups[g].subs.some(function (sb, si) { if (parts.indexOf(sb.label) > 0) { s = si; return true; } return false; });
+    }
+    if (g < 0) return;
+
+    function menu(cls, label, items, cur) {
+      var box = document.createElement('div');
+      box.className = 'lnb-menu ' + cls;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lnb-cur';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = label;
+      var drop = document.createElement('div');
+      drop.className = 'lnb-drop';
+      items.forEach(function (it, i) {
+        var a = document.createElement('a');
+        a.href = it.href;
+        a.textContent = it.label;
+        if (i === cur) a.className = 'on';
+        drop.appendChild(a);
+      });
+      box.appendChild(btn);
+      box.appendChild(drop);
+      return box;
+    }
+
+    var nav = document.createElement('nav');
+    nav.className = 'lnb';
+    nav.setAttribute('aria-label', '카테고리 내비게이션');
+    var wrap = document.createElement('div');
+    wrap.className = 'wrap';
+    var home = document.createElement('a');
+    home.className = 'lnb-home';
+    var brand = hdr.querySelector('.brand');
+    home.href = brand ? brand.getAttribute('href') : 'index.html';
+    home.setAttribute('aria-label', '홈');
+    home.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/></svg>';
+    wrap.appendChild(home);
+    wrap.appendChild(menu('d1', groups[g].label, groups, g));
+    if (groups[g].subs.length) wrap.appendChild(menu('d2', s >= 0 ? groups[g].subs[s].label : (h1 ? h1.textContent.trim() : groups[g].label), groups[g].subs, s));
+    nav.appendChild(wrap);
+    hero.parentNode.insertBefore(nav, hero.nextSibling);
+
+    function closeAll(except) {
+      arr(nav.querySelectorAll('.lnb-menu.open')).forEach(function (m) {
+        if (m === except) return;
+        m.classList.remove('open');
+        m.querySelector('.lnb-cur').setAttribute('aria-expanded', 'false');
+      });
+    }
+    nav.addEventListener('click', function (e) {
+      var btn = e.target.closest('.lnb-cur');
+      if (!btn) { if (e.target.closest('.lnb-drop a')) closeAll(); return; }
+      var m = btn.parentNode, on = !m.classList.contains('open');
+      closeAll(m);
+      m.classList.toggle('open', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) closeAll(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  }
+
+  // ---------------------------------------------------------------- 회사소개 : 탭 전환 (주소의 #about1~6 과 연결)
+  var onPanelShown = null;
+  function initAboutTabs() {
+    var nav = document.querySelector('.about-nav');
+    if (!nav) return;
+    var links = arr(nav.querySelectorAll('a[href^="#"]'));
+    var panels = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    if (!links.length || panels.some(function (p) { return !p || !p.classList.contains('ab-panel'); })) return;
+    var body = panels[0].parentNode;
+    body.classList.add('js-tabs');
+
+    function show(id, scroll) {
+      var idx = 0;
+      panels.forEach(function (p, i) { if (p.id === id) idx = i; });
+      panels.forEach(function (p, i) { p.classList.toggle('on', i === idx); });
+      links.forEach(function (a, i) {
+        a.classList.toggle('active', i === idx);
+        if (i === idx) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      var cur = links[idx];
+      if (cur.scrollIntoView && nav.querySelector('.wrap').scrollWidth > nav.clientWidth) {
+        nav.querySelector('.wrap').scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+      }
+      if (scroll) {
+        // 탭 막대의 원래 자리(상단 배너 바로 아래)에서 고정 위치만큼 뺀 곳 — 막대가 붙어 있는 동안에도 같은 값
+        var before = nav.previousElementSibling;
+        var top = (before ? before.getBoundingClientRect().bottom : nav.getBoundingClientRect().top) + window.pageYOffset - (parseFloat(getComputedStyle(nav).top) || 0);
+        if (scroll === 'always' || window.pageYOffset > top) window.scrollTo(0, top);
+      }
+      if (onPanelShown) onPanelShown();
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = a.getAttribute('href').slice(1);
+        if (history.replaceState) history.replaceState(null, '', '#' + id);
+        show(id, 'if-below');
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      var id = location.hash.slice(1);
+      if (document.getElementById(id) && panels.indexOf(document.getElementById(id)) >= 0) show(id, 'always');
+    });
+    var first = location.hash.slice(1);
+    var has = first && panels.some(function (p) { return p.id === first; });
+    show(has ? first : panels[0].id, false);
+    if (has) setTimeout(function () { show(first, 'always'); }, 60);     // 다른 페이지에서 #about3 등으로 들어온 경우 탭 위치로
+  }
+
+  // ---------------------------------------------------------------- 연혁 : 세로선이 스크롤만큼 채워지고, 지나간 연도에 불이 켜진다
+  function initTimeline() {
+    var groups = arr(document.querySelectorAll('.tl-items'));
+    if (!groups.length) return;
+    var years = arr(document.querySelectorAll('.tl-items .tl-year'));
+    var raf = null;
+    function paint() {
+      raf = null;
+      var line = window.innerHeight * 0.62;
+      groups.forEach(function (gp) {
+        if (!gp.offsetParent) return;
+        var r = gp.getBoundingClientRect();
+        var p = r.height ? Math.max(0, Math.min(1, (line - r.top) / r.height)) : 0;
+        gp.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+      });
+      years.forEach(function (y) {
+        if (!y.offsetParent) return;
+        y.classList.toggle('on', y.getBoundingClientRect().top + 14 < line);
+      });
+    }
+    function ask() { if (raf == null) raf = requestAnimationFrame(paint); }
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    onPanelShown = ask;
+    ask();
+  }
+
+  ready(function () {
+    initReveal();
+    initLnb();
+    initTimeline();
+    initAboutTabs();
   });
 })();
