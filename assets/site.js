@@ -534,7 +534,8 @@
       if (!cv.getContext) return;
       var ctx = cv.getContext('2d');
       var host = cv.closest('.band, .gr-visual') || cv.parentNode;
-      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var RATE = calm ? .8 : 1.3;                                               // 일렁이는 빠르기
       var horizon = parseFloat(cv.getAttribute('data-horizon')) || .5;      // 수평선 높이(0~1)
       var W = 0, H = 0, raf = null, vis = false, last = 0, tt = 0;
       var D = .21, ROWS = 40, ZN = 1.05, CAM = 1.02, ZFOC = 2.7, FLOW = .055;   // 격자 한 칸 · 줄 수 · 맨 앞 거리 · 눈높이 · 초점 거리 · 앞으로 흘러오는 속도
@@ -552,7 +553,7 @@
       }
       function draw(ts) {
         raf = null;
-        if (last) tt += Math.min(.05, (ts - last) / 1000);
+        if (last) tt += Math.min(.05, (ts - last) / 1000) * RATE;
         last = ts;
         if (!W || !H) return;
         var hy = H * horizon, f = (H - hy) * 1.08, cx = W / 2;
@@ -613,7 +614,7 @@
           prev = pts; prevHalf = half;
         }
         ctx.globalCompositeOperation = 'source-over';
-        if (vis && !still) raf = requestAnimationFrame(draw);
+        if (vis) raf = requestAnimationFrame(draw);
       }
       function ask() { if (raf == null) raf = requestAnimationFrame(draw); }
       size();
@@ -639,11 +640,15 @@
       }
       if (im.complete) fit(); else im.addEventListener('load', fit);
     });
+    // 박스 공통 등장 모션 : initReveal 이 [data-rv] 를 찾기 전에 표시해 둔다
+    arr(document.querySelectorAll('.sub-body > .subblock, .sub-body > img, .sub-body > .sub-video')).forEach(function (el) {
+      el.setAttribute('data-rv', '');
+    });
   }
 
   ready(function () {
-    initReveal();
     initBodyImages();
+    initReveal();
     initBandWaves();
     initCatNav();
     initTimeline();

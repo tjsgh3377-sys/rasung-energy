@@ -100,11 +100,11 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 }
 .hdr.active{background-color:rgba(0,0,0,.5);border-bottom-color:transparent}
 .hdr-inner{
-  max-width:1620px;margin:0 auto;padding:55px 0;position:relative;
+  width:min(100% - (var(--gut) * 2),var(--maxw));margin:0 auto;padding:55px 0;position:relative;   /* 본문 · 푸터(.wrap)와 같은 좌우 기준선 */
   display:flex;align-items:center;justify-content:space-between;transition:.5s;
 }
 .hdr.active .hdr-inner{padding:20px 0}
-.hdr .brand{display:block;transform:translateX(-2.9vw)}
+.hdr .brand{display:block}
 .brand-logo{height:40px;width:auto;display:block}
 .hdr .brand-logo{height:36px}
 
@@ -166,10 +166,10 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 .menu-toggle span{display:block;width:100%;height:2px;background:#fff;transition:.3s;position:relative}
 .menu-toggle span + span{margin-top:6px}
 
-@media(max-width:1800px){ .hdr .brand{transform:translateX(0)} }
-@media(max-width:1700px){ .hdr-inner{margin:0 2vw;padding:30px 0} }
+@media(max-width:1700px){ .hdr-inner{padding:30px 0} }
 @media(max-width:1400px){ .gnb-top:not(:last-child){margin-right:60px} }
 @media(max-width:1280px){ .gnb-top:not(:last-child){margin-right:38px} .gnb-top{font-size:16px} }
+@media(max-width:1140px){ .gnb-top:not(:last-child){margin-right:26px} }
 @media(max-width:1024px){
   .gnb,.hdr-gsnb{display:none}
   .hdr-inner{padding:25px 0}
@@ -183,7 +183,7 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
   .hdr-search-form{width:auto;flex:1}
 }
 @media(max-width:640px){
-  .hdr-inner{margin:0 3.5vw;padding:18px 0}
+  .hdr-inner{padding:18px 0}
   .hdr .brand-logo{height:30px}
   .hdr-ico{width:20px;height:20px}
   .hdr-ico svg{width:20px;height:20px}
@@ -430,7 +430,7 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
   background-image:radial-gradient(circle,var(--line-2) 1.5px,transparent 1.9px);background-size:11px 11px;
   -webkit-mask-image:radial-gradient(58% 72% at 64% 42%,#000 0,rgba(0,0,0,.55) 42%,transparent 76%);
           mask-image:radial-gradient(58% 72% at 64% 42%,#000 0,rgba(0,0,0,.55) 42%,transparent 76%)}
-.cs-inner{max-width:1620px;margin-left:auto;margin-right:auto;position:relative}
+.cs-inner{width:min(100% - (var(--gut) * 2),var(--maxw));margin-left:auto;margin-right:auto;position:relative}
 .cs-txt{position:absolute;top:60px;left:0;z-index:1;font-size:14px;line-height:1.4}
 .cs-tit{margin:0;font-size:62px;font-weight:600;line-height:1;
   letter-spacing:-.05em;color:#000;text-transform:uppercase;position:relative;z-index:2}
@@ -458,9 +458,12 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 .cs-list .item__img{width:100%;height:260px;overflow:hidden;position:relative;background:var(--bg-soft)}
 .cs-list .item__img img{width:100%;height:100%;object-fit:cover;display:block}
 .cs-list .item__img .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:700}
-.cs-list .item__txt{padding:40px;height:200px}
-.cs-list .item__txt p{margin:0 0 20px;font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.05em;color:#000}
+.cs-list .item__txt{display:flex;flex-direction:column;padding:36px 40px 30px;height:244px}
+.cs-list .item__txt p{margin:0 0 14px;font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.05em;color:#000}
 .cs-list .item__txt span{font-size:16px;line-height:1.5;letter-spacing:-.05em;color:#000}
+.cs-list .item__cap{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.03em;
+  color:var(--cyan);word-break:keep-all}
+.cs-list .item__cap b{display:block;margin-bottom:3px;font-size:12.5px;font-weight:700;line-height:1.4;letter-spacing:.06em}
 /* 스크립트가 붙기 전(또는 꺼진 경우)에도 가로 한 줄로 */
 .cs-list:not(.slick-initialized){display:flex;overflow:hidden;padding-top:60px;padding-bottom:45px}
 .cs-list:not(.slick-initialized) .item{flex:0 0 auto}
@@ -472,7 +475,6 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
   color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cs-nav .item.slick-current{border-color:var(--cyan);color:var(--cyan)}
 
-@media(max-width:1700px){ .cs-inner{width:auto;margin-left:3.9063%;margin-right:3.9063%} }
 @media(max-width:1600px){ .cs-nav{display:none !important} }
 @media(max-width:1199px){
   .cs-txt{position:relative;top:auto;left:auto;margin-bottom:125px}
@@ -494,7 +496,9 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
   .cs-list .slick-list,.cs-list:not(.slick-initialized){padding-top:30px}
   .cs-list .item{width:280px;margin-right:20px}
   .cs-list .item__img{height:180px}
-  .cs-list .item__txt{padding:7%;height:auto}
+  .cs-list .item__txt{padding:7%;height:auto;min-height:196px}
+  .cs-list .item__cap{margin-top:14px;padding-top:12px;font-size:13.5px}
+  .cs-list .item__cap b{font-size:11.5px}
   .cs-list .item__txt p{font-size:20px;margin-bottom:10px}
   .cs-list .item__txt span{font-size:14px}
   .cs-list .item.slick-current{transform:translateY(-30px)}
@@ -672,7 +676,7 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 .sub-body ul li{position:relative;padding-left:20px;margin-bottom:10px;font-size:1.02rem}
 .sub-body ul li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
 .sub-body img{display:block;max-width:100%;height:auto;margin:22px auto;border-radius:8px;border:1px solid var(--line)}
-.sub-body .sub-video{display:block;width:100%;max-width:920px;margin:22px auto;border-radius:10px;border:1px solid var(--line);background:#000}
+.sub-body .sub-video{display:block;width:100%;max-width:920px;margin:22px auto;border-radius:2px;border:1px solid var(--line);background:#000}
 
 /* 공용 토스트 안내 */
 .site-toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%) translateY(20px);
@@ -973,12 +977,62 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 .sub-body > h2:first-child{margin-top:0}
 .sub-body h3{margin:clamp(40px,4vw,56px) 0 18px;font-size:1.2rem}
 .sub-body img,.sub-body .sub-video{margin-top:clamp(32px,3.6vw,48px);margin-bottom:clamp(32px,3.6vw,48px)}
-/* 본문 이미지 규격 : 모두 같은 폭(920px) · 가운데 정렬 · 비율 유지. 연달아 놓인 이미지는 간격을 좁혀 한 묶음으로 보이게 한다.
-   원본이 작은 이미지(.img-s — site.js 가 붙임)는 늘리지 않고, 같은 폭의 틀 안에 원본 크기로 놓는다 */
-.sub-body > img{box-sizing:border-box;width:100%;max-width:920px;background:#fff}
-.sub-body > img + img{margin-top:calc(-1 * clamp(32px,3.6vw,48px) + 20px)}
-.sub-body > img.img-s{background:var(--bg-soft);
-  padding:clamp(20px,3vw,36px) max(20px,calc((min(100%,920px) - var(--nw,560px)) / 2))}
+/* ---------- 내부 페이지 박스 공통 규격 (2026-12-09) ----------
+   안내 박스(.subblock) · 이미지 · 영상은 모두 본문과 같은 폭(좌우 기준선 일치) · 선 1px · 모서리 2px · 같은 여백 단위.
+   이미지/영상 : 본문 폭의 옅은 바탕 틀 안에 그림을 최대 920px 로 가운데 놓는다(비율 유지, 확대 없음).
+   원본이 작은 이미지(.img-s — site.js 가 붙임, --nw = 원본 폭)는 원본 크기 그대로 놓는다. */
+.sub-body{--box-pad:clamp(22px,3.2vw,44px);--box-gap:clamp(32px,3.6vw,48px)}
+.sub-body > img,.sub-body > .sub-video{box-sizing:border-box;display:block;width:100%;max-width:none;height:auto;
+  margin:var(--box-gap) 0;padding:var(--box-pad) max(clamp(14px,3vw,44px),calc((100% - 920px) / 2));
+  border:1px solid var(--line);border-radius:2px;background:linear-gradient(#fff,#fff) content-box,var(--bg-soft)}
+.sub-body > .sub-video{background:linear-gradient(var(--navy-deep),var(--navy-deep)) content-box,var(--bg-soft)}
+.sub-body > img.img-s{padding-left:max(20px,calc((100% - var(--nw,560px)) / 2));padding-right:max(20px,calc((100% - var(--nw,560px)) / 2))}
+.sub-body > img + img{margin-top:calc(-1 * var(--box-gap) - 1px);padding-top:0;border-top-color:transparent}   /* 연달은 이미지는 한 틀로 이어 붙인다 */
+
+/* 안내 박스 — 왼쪽 : 아이콘 · 제목 / 오른쪽 : 번호가 붙은 항목 타일 */
+.sub-body .subblock{position:relative;display:grid;grid-template-columns:minmax(0,.44fr) minmax(0,1fr);column-gap:clamp(28px,4.4vw,72px);row-gap:24px;
+  align-items:start;margin:var(--box-gap) 0;padding:var(--box-pad);background:var(--bg-soft);border:1px solid var(--line);border-radius:2px}
+.sub-body .subblock::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--navy)}
+.sub-body .subblock::after{content:"";position:absolute;left:-1px;top:-1px;width:clamp(56px,8vw,96px);height:2px;background:var(--cyan);transform-origin:0 50%}
+.sub-body .subblock > b{display:block;margin:0;font-size:clamp(1.15rem,1.7vw,1.42rem);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+.sub-body .subblock > b::before{content:"";display:block;width:46px;height:46px;margin-bottom:clamp(16px,1.8vw,24px);border-radius:50%;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230087bc' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") 50% 50% / 24px no-repeat;
+  box-shadow:inset 0 0 0 1px var(--line-2)}
+.sub-body .subblock > :not(b):not(ul){grid-column:2;margin:0}
+.sub-body .subblock ul{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;counter-reset:sb}
+.sub-body .subblock ul li{counter-increment:sb;display:flex;align-items:center;min-height:68px;margin:0;padding:14px 20px 14px 62px;
+  background:#fff;border:1px solid var(--line);border-radius:2px;font-size:1.02rem;font-weight:500;line-height:1.5;letter-spacing:-.015em;color:var(--ink);
+  transition:border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.sub-body .subblock ul li::before{content:counter(sb,decimal-leading-zero);left:20px;top:50%;width:auto;height:auto;border-radius:0;background:none;
+  transform:translateY(-50%);font-size:.95rem;font-weight:700;line-height:1;letter-spacing:0;color:var(--cyan);font-variant-numeric:tabular-nums}
+@media (hover:hover){ .sub-body .subblock ul li:hover{border-color:var(--cyan);box-shadow:inset 3px 0 0 var(--cyan)} }
+/* 등장 : 박스가 올라오고 → 위쪽 시안 선이 그어지고 → 항목이 차례로 나타난다 (속도 · 곡선은 사이트 공통값) */
+.js-rv .sub-body .subblock[data-rv]::after{transform:scaleX(0);transition:transform 1s cubic-bezier(.16,.84,.44,1) .3s}
+.js-rv .sub-body .subblock[data-rv].in::after{transform:scaleX(1)}
+.js-rv .sub-body .subblock[data-rv] li{opacity:0;transform:translateY(14px);
+  transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .7s cubic-bezier(.16,.84,.44,1),border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.js-rv .sub-body .subblock[data-rv].in li{opacity:1;transform:none}
+.js-rv .sub-body .subblock[data-rv].in li:nth-child(1){transition-delay:.25s,.25s,0s,0s}
+.js-rv .sub-body .subblock[data-rv].in li:nth-child(2){transition-delay:.33s,.33s,0s,0s}
+.js-rv .sub-body .subblock[data-rv].in li:nth-child(3){transition-delay:.41s,.41s,0s,0s}
+.js-rv .sub-body .subblock[data-rv].in li:nth-child(4){transition-delay:.49s,.49s,0s,0s}
+.js-rv .sub-body .subblock[data-rv].in li:nth-child(n+5){transition-delay:.57s,.57s,0s,0s}
+.js-rv .sub-body > img[data-rv],.js-rv .sub-body > .sub-video[data-rv]{transform:translateY(22px)}
+.js-rv .sub-body > img[data-rv].in,.js-rv .sub-body > .sub-video[data-rv].in{transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js-rv .sub-body .subblock[data-rv]::after,.js-rv .sub-body .subblock[data-rv] li{opacity:1;transform:none;transition:none}
+}
+@media(max-width:860px){
+  .sub-body .subblock{grid-template-columns:1fr}
+  .sub-body .subblock > b{display:flex;align-items:center;gap:14px}
+  .sub-body .subblock > b::before{flex:0 0 auto;margin:0}
+  .sub-body .subblock ul,.sub-body .subblock > :not(b):not(ul){grid-column:1}
+}
+@media(max-width:560px){
+  .sub-body .subblock ul{grid-template-columns:1fr;gap:8px}
+  .sub-body .subblock ul li{min-height:56px;padding:12px 16px 12px 52px}
+  .sub-body .subblock ul li::before{left:16px}
+}
 
 @media(max-width:1024px){
   .subpage-hero{min-height:400px;padding-bottom:64px}
@@ -995,16 +1049,14 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
    =========================================================== */
 /* 탭 : 가운데 정렬 · 밑줄이 가운데에서 양쪽으로 펼쳐짐(0.3s) */
 .about-nav{position:sticky;top:75px;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
-.about-nav .wrap{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
+.about-nav .wrap{display:flex;gap:clamp(30px,3.6vw,56px);overflow-x:auto;scrollbar-width:none}
 .about-nav .wrap::-webkit-scrollbar{display:none}
-.about-nav a{position:relative;flex:0 0 auto;padding:22px 30px;font-size:18px;font-weight:700;line-height:1.3;color:var(--muted);white-space:nowrap;
+.about-nav a{position:relative;flex:0 0 auto;padding:22px 0;font-size:18px;font-weight:700;line-height:1.3;color:var(--muted);white-space:nowrap;
   transition:color .28s var(--ease),background .28s var(--ease)}
-.about-nav a:first-child{margin-left:auto}
-.about-nav a:last-child{margin-right:auto}
 .about-nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:3px;background:var(--cyan);
   transition:left .3s var(--ease),right .3s var(--ease)}
-.about-nav a:hover{color:var(--navy);background:var(--bg-soft)}
-.about-nav a:hover::after,.about-nav a.active::after{left:14px;right:14px}
+.about-nav a:hover{color:var(--navy)}
+.about-nav a:hover::after,.about-nav a.active::after{left:0;right:0}
 .about-nav a.active{color:var(--navy);font-weight:800}
 /* 내부 페이지 카테고리 탭(site.js 가 헤더 메뉴에서 만든다) — 같은 페이지 안 이동 시 탭 아래로 착지 */
 .cat-nav ~ .sub-body [id]{scroll-margin-top:160px}
@@ -1228,7 +1280,6 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 }
 @media(max-width:640px){
   .about-nav{top:69px}
-  .about-nav .wrap{width:100%;gap:0;padding:0 8px}
-  .about-nav a{padding:16px 14px;font-size:15px}
-  .about-nav a:hover::after,.about-nav a.active::after{left:8px;right:8px}
+  .about-nav .wrap{width:100%;gap:26px;padding:0 var(--gut);scroll-padding:0 var(--gut)}   /* 좁은 화면 : 탭이 화면 끝까지 밀리되 시작선은 본문과 같다 */
+  .about-nav a{padding:16px 0;font-size:15px}
 }
