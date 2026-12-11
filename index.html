@@ -61,6 +61,7 @@
     <video class="hero-vid" src="assets/video/hero1.mp4" muted loop playsinline preload="auto"></video>
     <video class="hero-vid" src="assets/video/hero2.mp4" muted loop playsinline preload="metadata"></video>
     <video class="hero-vid" src="assets/video/hero3.mp4" muted loop playsinline preload="metadata"></video>
+    <video class="hero-vid" src="assets/video/hero4.mp4" muted loop playsinline preload="metadata" data-slide="0"></video>
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-inner">
@@ -88,6 +89,7 @@
     <button class="hero-dot is-on" aria-label="1번 문구"></button>
     <button class="hero-dot" aria-label="2번 문구"></button>
     <button class="hero-dot" aria-label="3번 문구"></button>
+    <button class="hero-dot" aria-label="4번 영상"></button>
   </div>
   <a class="scrolldown" href="#products" aria-label="아래로 스크롤">
     <span class="sd-text">SCROLL DOWN</span>
@@ -401,6 +403,8 @@
     const vids=[...document.querySelectorAll('.hero-vid')];
     if(slides.length<2) return;
     const AUTO=4500; let i=0, timer=null, pauseT=null, token=0;
+    // 영상(=점)별 연결 문구 — data-slide 가 있으면 그 문구, 없으면 순서대로. 영상이 문구보다 많아도 같은 방식으로 전환
+    let seq=0; const txt=vids.map(v=>v.hasAttribute('data-slide') ? +v.getAttribute('data-slide') : seq++);
 
     // 다음에 재생할 영상을 미리 버퍼링 (초기 로딩은 hero1만 auto → 성능 유지)
     function prime(v){
@@ -420,9 +424,9 @@
     }
 
     function go(n){
-      i=(n+slides.length)%slides.length;
+      i=(n+vids.length)%vids.length;
       const myToken=++token;                     // 빠른 연속 전환 시 이전 대기 취소
-      slides.forEach((s,k)=>s.classList.toggle('is-active',k===i));
+      slides.forEach((s,k)=>s.classList.toggle('is-active',k===txt[i]));
       dots.forEach((d,k)=>d.classList.toggle('is-on',k===i));
 
       const cur=vids[i];

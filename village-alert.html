@@ -66,7 +66,7 @@
   <p class="lead">중앙 정부의 재난(지진)경보 시스템 사각지대를 지방자치단체의 적극참여로 지역 주민 안전확보를 위한 재난 마을 방송 경보 체계 구축이 필요합니다. 시.군.동.면 마을 단위의 재난비상경보시스템입니다.</p>
 
   <h2>시스템 개요</h2>
-  <img src="assets/sub/village/v00.jpg" alt="재난 비상 마을 방송 시스템 개요도" loading="lazy">
+  <img src="assets/sub/village/p06-07.jpg" alt="AI 기반 재난 비상 마을 방송 시스템" loading="lazy">
 
   <h2>시스템 필요성</h2>
   <ul>
@@ -98,8 +98,39 @@
 
   <h2>시스템 주요 기능</h2>
   <h3>주요 기능 1 : 지진계 실시간 모니터링</h3>
-  <img src="assets/sub/village/v02.png" alt="" loading="lazy">
-  <img src="assets/sub/village/v03.png" alt="" loading="lazy">
+  <img src="assets/sub/village/p08-system.jpg" alt="지진 비상경보 시스템" loading="lazy">
+  <p><b>지진 감지·자동알림 시스템</b></p>
+  <div class="txt-cols">
+    <div>
+      <b>1. 지진 발생 자동 감지 및 전파</b>
+      <ul>
+        <li>±4g 측정범위의 고정밀 3축 가속도센서로 지진동 감지</li>
+        <li>복수 관측지점과 AI 분석을 통한 생활진동 및 오경보 저감</li>
+        <li>지진 감지 시 안내방송·경광등·문자메시지 자동 전파</li>
+      </ul>
+      <b>2. 진도별 임계값 설정 알림</b>
+      <ul>
+        <li>시설별 특성과 이용자환경에 따라 경보기준과 임계값 설정가능</li>
+        <li>진도 계급별 1, 2, 3단계 문자, 경보기능 설정 가능</li>
+      </ul>
+    </div>
+    <div>
+      <b>3. 네트워크 단절 대응형 온디바이스 경보</b>
+      <ul>
+        <li>네트워크 및 서버 연결이 단절되어도 현장 지진경보기에서 지진을 자체 분석·판단</li>
+        <li>지진경보기에 설정된 진도 및 경보 임계값을 기준으로 실시간 경보 판단 및 즉시 경보 수행</li>
+        <li>통신 두절 상황에서도 경광등·안내방송 등 현장 경보 기능을 독립적으로 수행</li>
+        <li>네트워크 복구 시 서버와 자동 재연결하여 지진 발생정보 및 경보 이력 자동 전송</li>
+        <li>중앙관제 시스템 장애와 관계없이 현장 중심의 독립적인 재난경보 기능 유지</li>
+        <li>현장 여건에 따라 경보 단계 및 알림 임계값 설정 가능</li>
+      </ul>
+      <b>4. 지진 위치·진도 실시간 표시</b>
+      <ul>
+        <li>PC화면에 지진 발생 위치와 진도 표시</li>
+      </ul>
+    </div>
+  </div>
+  <p>지진을 신속하게 감지하고 현장 위험도를 판단하여 대피 골든타임을 확보합니다.</p>
   <h3>주요 기능 2 : 지진 마을방송 경보 시스템</h3>
   <img src="assets/sub/village/v04.png" alt="" loading="lazy">
   <h3>주요 기능 3 : 재난방재 훈련 기능</h3>
@@ -111,10 +142,93 @@
   </ul>
   <img src="assets/sub/village/v05.png" alt="" loading="lazy">
   <h3>주요 기능 4 : 시스템 DB 관리 및 활용</h3>
-  <img src="assets/sub/village/v06.png" alt="" loading="lazy">
+  <div class="dbflow" data-rv>
+    <ol class="df-steps">
+      <li><span>01</span><b>실시간 계측</b><i>지진계 진도 값 · 3축 가속도 값</i></li>
+      <li><span>02</span><b>DB 저장 · 모니터링</b><i>진도 값의 DB화, 내역 조회·출력·저장</i></li>
+      <li><span>03</span><b>관리 · 경보 발송</b><i>문자·경광등·방송 설정 및 실행</i></li>
+      <li><span>04</span><b>연계 · 활용</b><i>스마트시티, IOT 제공, 건물안전 점검</i></li>
+    </ol>
+    <div class="df-cols">
+      <div class="df-col">
+        <span class="df-tag">지진계 경보 장치 실시간 진도 값 스마트시티 연계</span>
+        <b>지진계 정보 DB 및 스마트시티</b>
+        <ul>
+          <li>지진계 진도 값에 따른 상황 별 경보 문자 및 방송</li>
+          <li>지진계에 설정된 임의 진도 값의 문자, 경광등, 방송 설정 및 실행</li>
+          <li>2지점 이상의 센서 계측 및 위치 정보를 이용한 프로그램으로 정확한 지진발생 정보 제공</li>
+          <li>지진발생 모의 훈련용 방송 멘트 구현 및 훈련 기록 저장</li>
+          <li>지진계 데이터 실시간 스마트시티, IOT제공, 주민 안전 도모 건물안전 점검에 활용</li>
+        </ul>
+      </div>
+      <div class="df-col">
+        <span class="df-tag">지진계 시스템 현황 모니터링 및 내역 조회</span>
+        <b>지진계 정보 모니터링 서버관리</b>
+        <ul>
+          <li>지자체 지진계 마을 방송 경보 시스템의 HDD, memory, CPU현황 모니터링</li>
+          <li>지진계 지진발생 내역 조회, 출력, 저장 가능</li>
+          <li>지진계 발생 진도 값 및 3축 가속도 값 엑셀파일 저장</li>
+          <li>진도 값의 DB화 및 진도 값 계측 실시간 모니터링</li>
+        </ul>
+      </div>
+      <div class="df-col">
+        <span class="df-tag">시스템 관리 기능 및 기타 기능</span>
+        <b>지진계 지진경보장치 정보 관리</b>
+        <ul>
+          <li>지진계 경보장치 그룹 핑 상황 별 메시지 전달 그룹지정</li>
+          <li>지자체 지진 마을방송 경보시스템 사용자 등록, 수정, 삭제 기능</li>
+          <li>지진계 지진상황, 시스템 장애 발생 현황 문자 발송</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
   <h2>시스템 구성도</h2>
-  <img src="assets/sub/village/v07.png" alt="시스템 구성도" loading="lazy">
+  <div class="sysmap" data-rv>
+    <p class="sm-legend"><span class="lg-p">지진파(P파) 감지</span><span class="lg-d">데이터 · 경보 전달</span></p>
+    <p class="sm-hint">좌우로 밀어 전체 구성도를 볼 수 있습니다</p>
+    <div class="sm-scroll">
+      <div class="sm-grid">
+        <div class="sm-node sm-warn" style="grid-area:e1"><i>긴급지원속보</i><b>자치단체 지진계 P파 감지</b></div>
+        <div class="sm-arr sm-r sm-p" style="grid-area:x1"></div>
+        <div class="sm-node sm-core" style="grid-area:c1"><b>자치단체 데이터 센터</b></div>
+        <div class="sm-arr sm-l" style="grid-area:y1"></div>
+        <div class="sm-node" style="grid-area:r1"><b>인터넷</b></div>
+
+        <div class="sm-arr sm-u sm-p" style="grid-area:lv"><span>P파</span></div>
+        <div class="sm-spine" style="grid-area:k1"><i class="up"></i><i class="dn"></i><span>현재 사용중인 인터넷</span></div>
+        <div class="sm-arr sm-u" style="grid-area:rv"></div>
+
+        <div class="sm-node sm-src" style="grid-area:e2"><b>지진 발생</b></div>
+        <div class="sm-arr sm-r sm-p" style="grid-area:x2"><span>P파</span></div>
+        <div class="sm-node sm-main" style="grid-area:c2"><i>Rasung Quake System</i><b>지진 마을방송 경보 시스템</b></div>
+        <div class="sm-arr sm-l" style="grid-area:y2"></div>
+        <div class="sm-node" style="grid-area:r2"><b>이용자 PC</b><i>컴퓨터에서 간단설정</i></div>
+
+        <p class="sm-note" style="grid-area:ln">직하지진에 대응 가능한 지진계 내장 단말기<br>지진정보를 공유하여 보다 빠른 지진 알림 가능</p>
+        <div class="sm-spine" style="grid-area:k2"><i class="up"></i><i class="dn"></i><span>직하지진 P파 감지</span></div>
+        <div class="sm-notes" style="grid-area:rn">
+          <p><b>항상 최신기능 제공</b>네트워크 경유로 최신 펌웨어로 자동 갱신</p>
+          <p><b>평소 대비가 중요</b>진도·유예 시간을 설정하여 다양한 패턴의 방재 훈련이 가능</p>
+        </div>
+        <div class="sm-node sm-core" style="grid-area:c3"><b>시·군청 안전 재난과</b></div>
+        <div class="sm-spine" style="grid-area:k3"><i class="up"></i><i class="dn"></i></div>
+        <div class="sm-node sm-core sm-tag" style="grid-area:c4"><b>읍·면 사무소</b><em>지진계</em></div>
+      </div>
+      <div class="sm-out">
+        <ul>
+          <li>마을1</li><li>마을2</li><li>마을3</li><li>소방</li><li>학교</li><li>관광단지</li><li>산업시설</li><li>공사현장</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sm-foot">
+      <ul>
+        <li>읍·면·동 지진계 진도 값에 따라 지진 발생 문자·경광등·방송으로 알림</li>
+        <li>2지점 이상의 센서 계측 및 위치 정보를 이용한 프로그램으로 오보 발생 방지</li>
+        <li>농어촌 노인 거주자를 위하여 지진 발생을 마을 무선 방송으로 알림</li>
+      </ul>
+    </div>
+  </div>
 </div>
 
 <div class="sub-back">

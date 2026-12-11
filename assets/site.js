@@ -636,7 +636,7 @@
     arr(document.querySelectorAll('.sub-body > img')).forEach(function (im) {
       function fit() {
         if (!im.naturalWidth) return;
-        if (im.naturalWidth < 620) { im.style.setProperty('--nw', im.naturalWidth + 'px'); im.classList.add('img-s'); }
+        im.style.setProperty('--nw', im.naturalWidth + 'px');   // 원본 폭 — 박스를 채우되 원본의 1.6배까지만 키운다(styles.css)
       }
       if (im.complete) fit(); else im.addEventListener('load', fit);
     });
