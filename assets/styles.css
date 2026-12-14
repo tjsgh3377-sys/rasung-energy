@@ -1468,3 +1468,134 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 .sub-body > .sub-video{padding-left:clamp(14px,3vw,44px);padding-right:clamp(14px,3vw,44px)}
 /* 모델 · 장비 카드 사진 : 칸을 더 채운다 */
 .sub-body .eq-img img{left:6%;top:6%;width:88%;height:88%}
+
+
+/* ============================================================
+   2026-12-14 디자인 디벨롭 — 행간 · 헤더 메뉴 · 아이콘 · 인증서 그리드 · 내부 콘텐츠 재구성
+   ============================================================ */
+/* 본문 행간 : 9pt 글자에 14pt 행간 비율(1.56) */
+body{line-height:1.56}
+.sub-body,.sub-body .lead,.pv-body,.band .band-desc,.sub-body .gr-card p,.sub-body .ab-panel > .sect-desc,
+.sub-body .tl-items .tl-year ul li,.sub-body .eq-body p,.sub-body .df-col ul li,.pcard p{line-height:1.56}
+.eq-meta{line-height:1.5}
+
+/* 메인 헤더 메뉴 : 17 → 20px. 내부 카테고리 탭(17px)보다 한 단계 위 */
+.gnb-top{font-size:20px;line-height:23px;font-weight:500}
+@media(max-width:1600px){ .gnb-top:not(:last-child){margin-right:64px} }
+@media(max-width:1400px){ .gnb-top:not(:last-child){margin-right:50px} }
+@media(max-width:1280px){ .gnb-top{font-size:19px} .gnb-top:not(:last-child){margin-right:32px} }
+@media(max-width:1140px){ .gnb-top{font-size:18px} .gnb-top:not(:last-child){margin-right:16px} }
+@media(min-width:641px){ .about-nav a{font-size:17px;font-weight:600} .about-nav a.active{font-weight:700} }
+
+/* 공통 아이콘 : 48 격자 · 선 1.5px(크기와 무관) · 둥근 끝 */
+.ico{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ico *{vector-effect:non-scaling-stroke}
+.gr-ic{width:72px;height:72px}
+.gr-ic svg{width:42px;height:42px}
+.bz-ic{width:60px;height:60px}
+.bz-ic svg{width:36px;height:36px}
+.bp-core svg{width:48px;height:48px}
+@media(max-width:720px){ .bp-core svg{width:34px;height:34px} }
+
+/* 인증서 그리드(내부 페이지) : 회사소개 인증 탭과 같은 카드, 한 줄 3개 */
+.sub-body > .cert-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin:var(--box-gap) 0}
+.sub-body > .cert-grid figure{border-radius:2px}
+.sub-body > .cert-grid img{height:clamp(230px,29vw,400px);margin:0;padding:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff}
+@media(max-width:620px){
+  .sub-body > .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sub-body > .cert-grid img{height:200px}
+}
+
+/* ---------- 사족로봇 : 솔루션 개요(네이비 패널) + 5단계 프로세스 ---------- */
+.sub-body .sol-box{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(22px,3.6vw,56px);
+  margin:var(--box-gap) 0;padding:clamp(28px,4.2vw,60px);background:var(--navy);border-radius:2px;color:#fff}
+.sol-box::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--cyan-light)}
+.sol-ic{display:grid;place-items:center;width:clamp(84px,9vw,120px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);color:var(--cyan-light)}
+.sol-ic svg{width:54%;height:54%}
+.sub-body .sol-box h3{margin:0 0 12px;font-size:.95rem;font-weight:700;color:var(--cyan-light)}
+.sub-body .sol-box p{margin:0;font-size:clamp(1.04rem,1.45vw,1.2rem);font-weight:500;line-height:1.6;color:#fff}
+.sub-body .proc5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:clamp(28px,3.2vw,44px) 0 var(--box-gap);padding:0;list-style:none}
+.proc5 li{position:relative;margin:0;padding:0 clamp(6px,1vw,16px);text-align:center}
+.proc5 li::before{content:"";position:absolute;left:50%;right:-50%;top:43px;height:1px;background:var(--line-2)}
+.proc5 li::after{content:"";position:absolute;right:-5px;top:39px;width:9px;height:9px;box-sizing:border-box;border-top:1px solid var(--cyan);border-right:1px solid var(--cyan);transform:rotate(45deg)}
+.proc5 li:last-child::before,.proc5 li:last-child::after{display:none}
+.pc-ic{position:relative;z-index:1;display:grid;place-items:center;width:86px;height:86px;margin:0 auto;border-radius:50%;background:#fff;
+  box-shadow:inset 0 0 0 1px var(--line-2);color:var(--navy)}
+.pc-ic svg{width:42px;height:42px}
+.proc5 li:last-child .pc-ic{background:var(--navy);box-shadow:none;color:#fff}
+.pc-n{display:block;margin-top:18px;font-size:.8rem;font-weight:700;letter-spacing:.08em;line-height:1.3;color:var(--cyan);font-variant-numeric:tabular-nums}
+.proc5 b{display:block;margin-top:6px;font-size:1.08rem;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.sub-body .proc5 p{margin:8px 0 0;font-size:.93rem;line-height:1.5;color:var(--body)}
+.js-rv .proc5[data-rv] li{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .7s cubic-bezier(.16,.84,.44,1)}
+.js-rv .proc5[data-rv].in li{opacity:1;transform:none}
+.js-rv .proc5[data-rv].in li:nth-child(2){transition-delay:.12s}
+.js-rv .proc5[data-rv].in li:nth-child(3){transition-delay:.24s}
+.js-rv .proc5[data-rv].in li:nth-child(4){transition-delay:.36s}
+.js-rv .proc5[data-rv].in li:nth-child(5){transition-delay:.48s}
+@media(max-width:760px){
+  .sub-body .sol-box{grid-template-columns:1fr}
+  .sub-body .proc5{grid-template-columns:1fr}
+  .proc5 li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:18px;padding:0 0 28px;text-align:left}
+  .proc5 li::before{left:32px;right:auto;top:64px;bottom:0;width:1px;height:auto}
+  .proc5 li::after{left:28px;right:auto;top:auto;bottom:6px;transform:rotate(135deg)}
+  .proc5 li:last-child{padding-bottom:0}
+  .pc-ic{grid-row:1 / 4;width:64px;height:64px;margin:0}
+  .pc-ic svg{width:32px;height:32px}
+  .pc-n{margin-top:4px}
+  .proc5 b{margin-top:2px}
+  .sub-body .proc5 p{margin-top:4px}
+}
+
+/* ---------- 산불비상경보기 : 헤드라인 + 본문(좌우) · 특징 3단 ---------- */
+.sub-body .wf-intro{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(18px,4.4vw,72px);align-items:start;
+  margin:clamp(26px,3vw,40px) 0 0;padding:clamp(28px,3.6vw,52px) 0;border-top:2px solid var(--navy);border-bottom:1px solid var(--line)}
+.sub-body .wf-intro h3{margin:0;font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:700;line-height:1.36;letter-spacing:-.03em;color:var(--ink)}
+.wf-intro h3 em{display:block;font-style:normal;color:var(--cyan)}
+.sub-body .wf-intro p{margin:0}
+.wf-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,52px);margin:clamp(30px,3.6vw,52px) 0 var(--box-gap)}
+.wf-ic{display:block;width:46px;height:46px;color:var(--cyan)}
+.wf-ic svg{width:100%;height:100%}
+.wf-feat > b{display:block;margin:18px 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line-2);font-size:1.1rem;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.sub-body .wf-feat ul{margin:0}
+.sub-body .wf-feat ul li{margin-bottom:9px;padding-left:15px;font-size:.97rem}
+.sub-body .wf-feat ul li::before{left:1px;top:.68em;width:5px;height:5px}
+.sub-body .wf-feat ul li:last-child{margin-bottom:0}
+.js-rv .wf-feat[data-rv]:nth-child(2){transition-delay:.12s}
+.js-rv .wf-feat[data-rv]:nth-child(3){transition-delay:.24s}
+@media(max-width:860px){
+  .sub-body .wf-intro{grid-template-columns:1fr}
+  .wf-feats{grid-template-columns:1fr}
+  .js-rv .wf-feat[data-rv]{transition-delay:0s !important}
+}
+
+/* ---------- 재난안전교육시스템 : 리드 문장(왼쪽) + 아이콘 목록(오른쪽) ---------- */
+.sub-body .svc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4.6vw,76px);align-items:stretch;margin:clamp(26px,3vw,40px) 0 var(--box-gap)}
+.svc-lead{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,3.4vw,48px);background:var(--bg-soft);border-top:2px solid var(--cyan)}
+.svc-mark{display:block;width:58px;height:58px;color:var(--cyan)}
+.svc-mark svg{width:100%;height:100%}
+.sub-body .svc-lead p{margin:clamp(22px,2.6vw,36px) 0 0;font-size:clamp(1.18rem,1.85vw,1.5rem);font-weight:700;line-height:1.45;letter-spacing:-.025em;color:var(--ink)}
+.svc-list{border-top:1px solid var(--navy)}
+.svc-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(16px,2.2vw,28px);align-items:center;padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid var(--line)}
+.svc-ic{display:block;width:44px;height:44px;color:var(--navy)}
+.svc-ic svg{width:100%;height:100%}
+.sub-body .svc-row p{margin:0}
+@media(max-width:860px){ .sub-body .svc{grid-template-columns:1fr} }
+
+/* ---------- 지진안전교육프로그램 : 안내 문구 바 · 훈련 개요 스트립 ---------- */
+.sub-body .note-bar{display:flex;align-items:flex-start;gap:12px;margin:0;padding:14px 18px;background:var(--cyan-soft);border-radius:2px;font-size:.95rem;color:var(--ink)}
+.nb-ic{flex:0 0 auto;width:22px;height:22px;color:var(--cyan-strong)}
+.nb-ic svg{width:100%;height:100%}
+.spec-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:2px}
+.ss-item{display:flex;align-items:center;gap:clamp(14px,1.8vw,22px);padding:clamp(18px,2.2vw,28px) clamp(18px,2.8vw,36px)}
+.ss-item + .ss-item{border-left:1px solid var(--line)}
+.ss-ic{flex:0 0 auto;width:42px;height:42px;color:var(--cyan)}
+.ss-ic svg{width:100%;height:100%}
+.ss-k{display:block;margin-bottom:2px;font-size:.82rem;font-weight:600;line-height:1.4;color:var(--muted)}
+.ss-item b{display:block;font-size:1.08rem;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:620px){
+  .spec-strip{grid-template-columns:1fr}
+  .ss-item + .ss-item{border-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  .js-rv .proc5[data-rv] li{opacity:1 !important;transform:none !important;transition:none !important}
+}
