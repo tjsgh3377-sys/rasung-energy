@@ -1599,3 +1599,11 @@ body{line-height:1.56}
 @media (prefers-reduced-motion:reduce){
   .js-rv .proc5[data-rv] li{opacity:1 !important;transform:none !important;transition:none !important}
 }
+
+
+/* ============================================================
+   2026-12-24 이미지 · 영상 박스 : 안쪽 여백 없이 박스를 가득 채운다
+   비율 유지(가로 100% · 세로 자동) — 박스 높이는 그림을 따라간다. 연달은 이미지는 1px 선으로만 구분
+   ============================================================ */
+.sub-body > img,.sub-body > img.img-s,.sub-body > .sub-video{padding:0}
+.sub-body > img + img{border-top-color:var(--line)}

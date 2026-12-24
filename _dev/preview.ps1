@@ -91,9 +91,17 @@ $Inject = '<script src="/_dev/annotate.js" data-devnote="1"></script>'
 $EmptyNotes = '{"round":1,"seq":0,"notes":[]}'
 
 # ---------- main loop ----------
+$fails = 0
 while ($listener.IsListening) {
 	$ctx = $null
-	try { $ctx = $listener.GetContext() } catch { break }
+	# a dropped connection (page change while a video is loading ...) can make GetContext throw -
+	# keep serving instead of ending the server; stop only if the listener itself is gone
+	try { $ctx = $listener.GetContext(); $fails = 0 } catch {
+		$fails++
+		if (-not $listener.IsListening -or $fails -gt 200) { break }
+		Start-Sleep -Milliseconds 50
+		continue
+	}
 	$req = $ctx.Request
 	$res = $ctx.Response
 	try {
@@ -212,5 +220,5 @@ while ($listener.IsListening) {
 	} catch {
 		# the browser closed the connection (page reload, video seek ...) - ignore
 	}
-	try { $res.Close() } catch { }
+	try { $res.Close() } catch { try { $res.Abort() } catch { } }
 }
