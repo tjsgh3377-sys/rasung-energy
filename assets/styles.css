@@ -314,12 +314,12 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
   padding:38px 30px 34px;background:#fff;border:1px solid var(--line);border-radius:14px;
   transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease);
 }
-/* 호버 시 왼쪽→오른쪽으로 카드 전체가 푸르게 채워짐 */
+/* 호버 시 왼쪽→오른쪽으로 카드 전체가 채워짐 — 브랜드 블루 네이비 */
 .pcard::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:var(--cyan-strong);
+  background:var(--navy-2);
   transform:scaleX(0);transform-origin:left center;transition:transform .55s var(--ease)}
 .pcard::after{content:none}
-.pcard:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 24px 46px -24px rgba(0,108,151,.55)}
+.pcard:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 24px 46px -24px rgba(10,26,68,.55)}
 .pcard:hover::before{transform:scaleX(1)}
 /* 좌상단 큰 인덱스 넘버 — 회색→흰색 '왼→오' 와이프(파란 카드 위 가독) */
 .pcard .ic{counter-increment:pcard;display:block;width:max-content;margin-bottom:16px;
@@ -567,7 +567,8 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 /* ===========================================================
    Footer
    =========================================================== */
-.footer{background:var(--navy-deep);color:var(--cyan-soft);padding:70px 0 34px;font-size:.9rem;border-top:1px solid rgba(255,255,255,.08)}
+/* 위아래 여백을 비슷하게 — 글이 아래로 내려앉아 보이지 않게 */
+.footer{background:var(--navy-deep);color:var(--cyan-soft);padding:54px 0 42px;font-size:.9rem;border-top:1px solid rgba(255,255,255,.08)}
 .foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
 .footer .brand-logo{height:38px;margin-bottom:20px}
 .footer h5{color:#fff;font-size:.95rem;font-weight:700;margin:0 0 18px}
@@ -1156,23 +1157,36 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 .biz-points li em{display:block;margin-top:6px;font-style:normal;font-size:.92rem;font-weight:600;letter-spacing:.01em;color:var(--cyan)}
 /* 꺼진 상태 → 켜짐 */
 .js-rv .biz-points li[data-rv]{opacity:1;transform:none}
-.js-rv .biz-points li[data-rv] .bp-node::before,.js-rv .biz-points li[data-rv] .bp-node::after{opacity:0;transform:scale(.55);
-  transition:opacity .9s var(--ease),transform 1.1s cubic-bezier(.16,.84,.44,1)}
-.js-rv .biz-points li[data-rv] .bp-core{box-shadow:inset 0 0 0 3px var(--line-2),0 0 0 rgba(76,196,245,0);color:var(--muted-2);
-  transition:box-shadow .7s var(--ease),color .7s var(--ease)}
-.js-rv .biz-points li[data-rv] b,.js-rv .biz-points li[data-rv] em{opacity:.35;transition:opacity .7s var(--ease)}
-.js-rv .biz-points li[data-rv].in .bp-node::before{opacity:.07;transform:none;animation:bpGlow 3.6s ease-in-out 1.6s infinite}
-.js-rv .biz-points li[data-rv].in .bp-node::after{opacity:.13;transform:none;animation:bpGlow 3.6s ease-in-out 1.9s infinite}
+/* 켜짐은 전환(transition)이 아니라 애니메이션으로 — 탭이 열리는 순간에도 처음부터 다시 재생된다 */
+.js-rv .biz-points li[data-rv] .bp-node::before,.js-rv .biz-points li[data-rv] .bp-node::after{opacity:0;transform:scale(.55)}
+.js-rv .biz-points li[data-rv] .bp-core{box-shadow:inset 0 0 0 3px var(--line-2),0 0 0 rgba(76,196,245,0);color:var(--muted-2)}
+.js-rv .biz-points li[data-rv] b,.js-rv .biz-points li[data-rv] em{opacity:.35}
+.js-rv .biz-points li[data-rv].in .bp-node::before{opacity:.07;transform:none;
+  animation:bpRing1 .9s var(--ease) both,bpGlow 3.6s ease-in-out 1.6s infinite}
+.js-rv .biz-points li[data-rv].in .bp-node::after{opacity:.13;transform:none;
+  animation:bpRing2 .9s var(--ease) both,bpGlow 3.6s ease-in-out 1.9s infinite}
 .js-rv .biz-points li[data-rv].in .bp-core{color:var(--cyan);box-shadow:inset 0 0 0 3px var(--cyan),0 0 18px rgba(76,196,245,.28);animation:bpOn 1.1s var(--ease) both}
-.js-rv .biz-points li[data-rv].in b,.js-rv .biz-points li[data-rv].in em{opacity:1}
-.js-rv .biz-points li[data-rv]:nth-child(2) .bp-node::before,.js-rv .biz-points li[data-rv]:nth-child(2) .bp-node::after,
-.js-rv .biz-points li[data-rv]:nth-child(2) .bp-core,.js-rv .biz-points li[data-rv]:nth-child(2) b,.js-rv .biz-points li[data-rv]:nth-child(2) em{transition-delay:.45s;animation-delay:.45s}
-.js-rv .biz-points li[data-rv]:nth-child(3) .bp-node::before,.js-rv .biz-points li[data-rv]:nth-child(3) .bp-node::after,
-.js-rv .biz-points li[data-rv]:nth-child(3) .bp-core,.js-rv .biz-points li[data-rv]:nth-child(3) b,.js-rv .biz-points li[data-rv]:nth-child(3) em{transition-delay:.9s;animation-delay:.9s}
-@keyframes bpOn{0%{box-shadow:inset 0 0 0 3px var(--line-2),0 0 0 rgba(76,196,245,0)}
-  45%{box-shadow:inset 0 0 0 3px var(--cyan-light),0 0 44px rgba(76,196,245,.85)}
-  100%{box-shadow:inset 0 0 0 3px var(--cyan),0 0 18px rgba(76,196,245,.28)}}
+.js-rv .biz-points li[data-rv].in b,.js-rv .biz-points li[data-rv].in em{opacity:1;animation:bpText .8s var(--ease) both}
+/* 두 번째 · 세 번째가 차례로 켜진다 (0.45초 간격) */
+.js-rv .biz-points li[data-rv]:nth-child(2) .bp-node::before{animation-delay:.45s,2.05s}
+.js-rv .biz-points li[data-rv]:nth-child(2) .bp-node::after{animation-delay:.45s,2.35s}
+.js-rv .biz-points li[data-rv]:nth-child(2) .bp-core,
+.js-rv .biz-points li[data-rv]:nth-child(2) b,.js-rv .biz-points li[data-rv]:nth-child(2) em{animation-delay:.45s}
+.js-rv .biz-points li[data-rv]:nth-child(3) .bp-node::before{animation-delay:.9s,2.5s}
+.js-rv .biz-points li[data-rv]:nth-child(3) .bp-node::after{animation-delay:.9s,2.8s}
+.js-rv .biz-points li[data-rv]:nth-child(3) .bp-core,
+.js-rv .biz-points li[data-rv]:nth-child(3) b,.js-rv .biz-points li[data-rv]:nth-child(3) em{animation-delay:.9s}
+@keyframes bpOn{0%{color:var(--muted-2);box-shadow:inset 0 0 0 3px var(--line-2),0 0 0 rgba(76,196,245,0)}
+  45%{color:var(--cyan-light);box-shadow:inset 0 0 0 3px var(--cyan-light),0 0 44px rgba(76,196,245,.85)}
+  100%{color:var(--cyan);box-shadow:inset 0 0 0 3px var(--cyan),0 0 18px rgba(76,196,245,.28)}}
+@keyframes bpRing1{from{opacity:0;transform:scale(.55)}to{opacity:.07;transform:none}}
+@keyframes bpRing2{from{opacity:0;transform:scale(.55)}to{opacity:.13;transform:none}}
+@keyframes bpText{from{opacity:.35}to{opacity:1}}
 @keyframes bpGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+/* 다시 보여 줄 때 '꺼진 상태'를 한 번에 되돌리기 위한 순간 정지 (스크립트가 잠깐만 붙인다) */
+.biz-points.rv-reset li[data-rv],.biz-points.rv-reset li[data-rv] .bp-core,
+.biz-points.rv-reset li[data-rv] .bp-node::before,.biz-points.rv-reset li[data-rv] .bp-node::after,
+.biz-points.rv-reset li[data-rv] b,.biz-points.rv-reset li[data-rv] em{transition:none !important;animation:none !important}
 @media (prefers-reduced-motion:reduce){
   .js-rv .biz-points li[data-rv] .bp-node::before,.js-rv .biz-points li[data-rv] .bp-node::after,.js-rv .biz-points li[data-rv] .bp-core{animation:none !important;transition:none}
 }
@@ -1346,6 +1360,56 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 .sub-body .df-col ul li{margin-bottom:9px;padding-left:16px;font-size:.95rem;line-height:1.65}
 .sub-body .df-col ul li:last-child{margin-bottom:0}
 .sub-body .df-col ul li::before{left:0;top:.68em;width:5px;height:5px}
+/* ---- 회사소개와 같은 결로 : 원형 노드가 차례로 켜지고, 카드는 약속 카드(.gr-card) 스타일 ---- */
+.sub-body .dbflow{padding:clamp(34px,4vw,56px) clamp(24px,3vw,44px)}
+.sub-body .df-steps{margin-bottom:clamp(44px,5vw,72px)}
+.sub-body .df-steps li{padding:0 clamp(8px,1.2vw,16px);text-align:center}
+.sub-body .df-steps li::before{left:calc(50% + 58px);right:calc(-50% + 58px);top:50px}
+.sub-body .df-steps li::after{right:auto;left:calc(100% - 58px);top:46px}
+.df-steps span{isolation:isolate;width:76px;height:76px;margin:0 auto;border-radius:50%;background:#fff;color:var(--cyan);
+  font-size:1.35rem;font-weight:800;letter-spacing:-.02em;box-shadow:inset 0 0 0 3px var(--cyan),0 0 18px rgba(76,196,245,.28)}
+.df-steps li:last-child span{background:#fff}
+.df-steps span::before,.df-steps span::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:var(--cyan)}
+.df-steps span::before{inset:-13px;opacity:.13}
+.df-steps span::after{inset:-26px;opacity:.07}
+.df-steps b{margin-top:20px}
+/* 꺼진 상태 → 하나씩 켜짐 (회사소개 사업분야와 같은 모션) */
+.js-rv .dbflow[data-rv] .df-steps span{background:#fff;color:var(--muted-2);box-shadow:inset 0 0 0 3px var(--line-2),0 0 0 rgba(76,196,245,0)}
+.js-rv .dbflow[data-rv] .df-steps span::before,.js-rv .dbflow[data-rv] .df-steps span::after{opacity:0;transform:scale(.55)}
+.js-rv .dbflow[data-rv].in .df-steps span{color:var(--cyan);box-shadow:inset 0 0 0 3px var(--cyan),0 0 18px rgba(76,196,245,.28);animation:bpOn 1.1s var(--ease) both}
+.js-rv .dbflow[data-rv].in .df-steps span::before{opacity:.13;transform:none;animation:bpRing2 .9s var(--ease) both,bpGlow 3.6s ease-in-out 1.6s infinite}
+.js-rv .dbflow[data-rv].in .df-steps span::after{opacity:.07;transform:none;animation:bpRing1 .9s var(--ease) both,bpGlow 3.6s ease-in-out 1.9s infinite}
+.js-rv .dbflow[data-rv].in .df-steps li:nth-child(2) span{animation-delay:.28s}
+.js-rv .dbflow[data-rv].in .df-steps li:nth-child(2) span::before{animation-delay:.28s,1.88s}
+.js-rv .dbflow[data-rv].in .df-steps li:nth-child(2) span::after{animation-delay:.28s,2.18s}
+.js-rv .dbflow[data-rv].in .df-steps li:nth-child(3) span{animation-delay:.56s}
+.js-rv .dbflow[data-rv].in .df-steps li:nth-child(3) span::before{animation-delay:.56s,2.16s}
+.js-rv .dbflow[data-rv].in .df-steps li:nth-child(3) span::after{animation-delay:.56s,2.46s}
+.js-rv .dbflow[data-rv].in .df-steps li:nth-child(4) span{animation-delay:.84s}
+.js-rv .dbflow[data-rv].in .df-steps li:nth-child(4) span::before{animation-delay:.84s,2.44s}
+.js-rv .dbflow[data-rv].in .df-steps li:nth-child(4) span::after{animation-delay:.84s,2.74s}
+/* 카드 : 회사소개 약속 카드와 같은 구성 — 위쪽 시안 선, 호버 시 아래에서 네이비가 차오름 */
+.df-cols{gap:clamp(12px,1.6vw,22px)}
+.df-col{isolation:isolate;overflow:hidden;padding:clamp(28px,3vw,44px);transition:border-color .45s var(--ease)}
+.df-col::before{left:0;right:auto;top:0;width:100%;height:2px;background:var(--cyan)}
+.df-col:nth-child(2)::before,.df-col:nth-child(3)::before{background:var(--cyan)}
+.df-col::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);transform:scaleY(0);transform-origin:50% 100%;
+  transition:transform .55s cubic-bezier(.16,.84,.44,1)}
+.df-tag{transition:color .45s var(--ease)}
+.df-col > b{transition:color .45s var(--ease),border-color .45s var(--ease)}
+.sub-body .df-col ul li{transition:color .45s var(--ease)}
+.sub-body .df-col ul li::before{transition:background .45s var(--ease)}
+@media (hover:hover){
+  .df-col:hover{border-color:var(--navy)}
+  .df-col:hover::after{transform:scaleY(1)}
+  .df-col:hover .df-tag{color:var(--cyan-light)}
+  .sub-body .df-col:hover > b{color:#fff;border-bottom-color:rgba(255,255,255,.25)}
+  .sub-body .df-col:hover ul li{color:rgba(255,255,255,.82)}
+  .sub-body .df-col:hover ul li::before{background:var(--cyan-light)}
+}
+@media(max-width:860px){
+  .sub-body .df-steps li::before,.sub-body .df-steps li::after{display:none}
+}
 .js-rv .dbflow[data-rv] .df-steps li,.js-rv .dbflow[data-rv] .df-col{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .7s cubic-bezier(.16,.84,.44,1)}
 .js-rv .dbflow[data-rv].in .df-steps li,.js-rv .dbflow[data-rv].in .df-col{opacity:1;transform:none}
 .js-rv .dbflow[data-rv].in .df-steps li:nth-child(2){transition-delay:.12s}
@@ -1616,6 +1680,14 @@ body{line-height:1.56}
 
 /* ---- 로고 : ECOPOLE 위에 '라성에너지' (헤더 높이는 그대로 — 늘어난 만큼 위아래 여백에서 뺀다) ---- */
 .hdr .brand{display:inline-flex;flex-direction:column;align-items:stretch;margin:-13px 0}
+/* 스크롤로 상단바가 접혔을 때는 로고 위아래 여백을 넉넉히 — 로고가 바에 꽉 차 보이지 않게
+   (접힌 높이 ≈ 90px · 위아래 여백 14px, 펼친 상태보다는 여전히 낮다) */
+.hdr.active .hdr-inner{padding:22px 0}
+.hdr.active .brand{margin:-8px 0}
+@media(max-width:640px){
+  .hdr.active .hdr-inner{padding:14px 0}
+  .hdr.active .brand{margin:-7px 0}
+}
 .brand-kr{display:flex;justify-content:space-between;width:0;min-width:100%;margin:0 0 5px;padding:0 1px;box-sizing:border-box;
   font-size:21px;font-weight:800;line-height:1;letter-spacing:0;color:#fff;white-space:nowrap}
 .brand-kr i{font-style:normal}
@@ -1686,6 +1758,12 @@ body{line-height:1.56}
   .eq-one .eq-img{flex:0 0 auto;border-right:0;border-bottom:1px solid var(--line)}
 }
 
+/* ---- 비스듬히 찍힌 원본 사진을 화면에서만 바로 세운다 (원본 파일은 그대로 · 낙뢰 경보기 3.0°) ---- */
+.sub-body img.tilt-fix{transform:rotate(-3deg) scale(1.04)}
+@media (hover:hover){
+  .pk-card:hover .pk-img img.tilt-fix{transform:rotate(-3deg) scale(1.09)}
+}
+
 /* ---- KC 마크 : 제품 사진 오른쪽 위, 크기 · 위치 통일 (제품을 가리지 않는 모서리) ---- */
 .sub-body .eq-img img.kc{left:auto;right:clamp(10px,1.2vw,16px);top:clamp(10px,1.2vw,16px);width:auto;height:clamp(28px,2.6vw,36px);
   object-fit:contain;transform:none !important;transition:none;pointer-events:none}
@@ -1723,18 +1801,26 @@ body{line-height:1.56}
 .mgrid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:2px;overflow:hidden}
 .mgrid video{display:block;width:100%;aspect-ratio:16 / 9;background:var(--navy-deep)}
 .mgrid figcaption{padding:12px 16px;font-size:.92rem;font-weight:600;color:var(--ink)}
-.sub-body .pgrid,.sub-body .pgal{columns:3;column-gap:clamp(12px,1.6vw,22px);margin:clamp(12px,1.6vw,22px) 0 var(--box-gap)}
+/* 사진은 한 규격(4:3)으로 맞춘다 — 전시회 3열, 시험 현장 2열 */
+.sub-body .pgrid,.sub-body .pgal{display:grid;gap:clamp(12px,1.6vw,22px);margin:clamp(12px,1.6vw,22px) 0 var(--box-gap)}
+.sub-body .pgal{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sub-body .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sub-body h3 + .pgal,.sub-body h3 + .pgrid{margin-top:clamp(22px,2.4vw,32px)}
-.pgrid a,.pgal a{display:block;margin:0 0 clamp(12px,1.6vw,22px);border:1px solid var(--line);border-radius:2px;overflow:hidden;break-inside:avoid;background:var(--bg-soft)}
-.sub-body .pgrid img,.sub-body .pgal img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0;transition:transform .9s cubic-bezier(.16,.84,.44,1)}
-.sub-body .pgrid.pgrid-one{columns:1;max-width:820px;margin-bottom:12px}
-.sub-body .pgrid.pgrid-one a{margin-bottom:0}
+.pgrid a,.pgal a{display:block;margin:0;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--bg-soft);aspect-ratio:4 / 3}
+.sub-body .pgrid img,.sub-body .pgal img{display:block;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;
+  object-fit:cover;transition:transform .9s cubic-bezier(.16,.84,.44,1)}
+.pgrid a.pg-wide{grid-column:1 / -1;aspect-ratio:16 / 6}        /* 줄 끝을 채우는 가로 사진 */
+.sub-body .pgrid.pgrid-one{grid-template-columns:minmax(0,1fr);max-width:920px;margin-bottom:12px}
+.sub-body .pgrid.pgrid-one a{aspect-ratio:16 / 9}
 .sub-body .pcap{margin:0 0 var(--box-gap);font-size:.92rem;color:var(--muted)}
 @media (hover:hover){.pgrid a:hover img,.pgal a:hover img{transform:scale(1.04)}}
 @media(max-width:760px){
   .sub-body .mgrid{grid-template-columns:1fr}
-  .sub-body .pgrid,.sub-body .pgal{columns:2}
-  .sub-body .pgrid.pgrid-one{columns:1}
+  .sub-body .pgal{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .sub-body .pgal,.sub-body .pgrid{grid-template-columns:minmax(0,1fr)}
+  .pgrid a.pg-wide{aspect-ratio:4 / 3}
 }
 
 /* ---- 시공사례 : 설치 지역 지도 + 목록 ---- */
@@ -1793,10 +1879,44 @@ body{line-height:1.56}
 
 /* ---- 인증·특허 : KC 인증 ---- */
 .sub-body .kc-reg{margin:clamp(44px,5vw,68px) 0 0}
-.sub-body .kc-reg h3{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:700;color:var(--ink)}
-.sub-body .kc-reg h3 img{display:block;width:auto;height:30px;margin:0;padding:0;border:0;border-radius:0}
-.sub-body .kc-reg .kc-note{margin:8px 0 18px;font-size:.95rem;color:var(--muted)}
+/* 제목은 위 '인증 및 특허' 와 같은 디자인·크기로 가운데 정렬 */
+.sub-body .kc-reg h3{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;text-align:center;
+  font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.sub-body .kc-reg h3 .sect-head{margin:0}
+.sub-body .kc-reg h3 .sect-head .en{font-size:.88rem;letter-spacing:.2em;margin:0}
+.sub-body .kc-reg h3 img{display:block;width:auto;height:38px;margin:0;padding:0;border:0;border-radius:0}
+.sub-body .kc-reg .kc-note{margin:10px 0 24px;font-size:.95rem;color:var(--muted);text-align:center}
 .kc-tbl{min-width:560px}
 .kc-tbl td b{font-weight:700;color:var(--ink)}
 .kc-tbl .na{color:var(--muted-2)}
 .kc-reg .spec-scroll{margin-bottom:0}
+
+/* ---- 기술·홍보 : 흐르는 사진 배너 (가로로 천천히 흘러간다 · 마우스를 올리면 멈춘다) ----
+   스크립트가 꺼져 있으면 애니메이션 없이 좌우로 넘겨 보는 줄이 된다 (.is-on 이 붙어야 움직인다). */
+.sub-body .mq{--mq-h:clamp(150px,17vw,236px);--mq-gap:clamp(10px,1.2vw,18px);
+  position:relative;margin:clamp(22px,2.4vw,32px) 0 var(--box-gap);overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sub-body .mq::-webkit-scrollbar{display:none}
+.sub-body .mq.is-on{overflow:hidden}
+.mq-track{display:flex;width:max-content}
+.mq.is-on .mq-track{animation:mq-roll var(--mq-dur,72s) linear infinite;will-change:transform}
+.mq.is-on.is-rev .mq-track{animation-direction:reverse}
+.sub-body .mq a{flex:0 0 auto;display:block;height:var(--mq-h);margin:0 var(--mq-gap) 0 0;
+  border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--bg-soft)}
+.sub-body .mq img{display:block;width:auto;height:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;
+  object-fit:cover;transition:transform .9s var(--ease)}
+.mq-fade{position:absolute;top:0;bottom:0;width:clamp(24px,5vw,72px);z-index:2;pointer-events:none;opacity:0;transition:opacity .4s}
+.mq.is-on .mq-fade{opacity:1}
+.mq-fade.l{left:0;background:linear-gradient(90deg,var(--paper),rgba(255,255,255,0))}
+.mq-fade.r{right:0;background:linear-gradient(270deg,var(--paper),rgba(255,255,255,0))}
+@keyframes mq-roll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (hover:hover){
+  .mq.is-on:hover .mq-track{animation-play-state:paused}
+  .sub-body .mq a:hover img{transform:scale(1.06)}
+}
+@media (prefers-reduced-motion:reduce){
+  .mq.is-on{overflow-x:auto}
+  .mq.is-on .mq-track{animation:none}
+  .mq.is-on .mq-fade{opacity:0}
+}
+@media(max-width:640px){.sub-body .mq{--mq-h:clamp(118px,33vw,168px)}}

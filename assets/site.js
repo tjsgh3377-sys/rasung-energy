@@ -721,3 +721,101 @@
 
   ready(initPicker);
 })();
+
+/* ===========================================================
+   2026-12-30 — 기술·홍보 : 흐르는 사진 배너
+   줄 안의 사진을 한 벌 더 복제해서 끊김 없이 흘러가게 한다.
+   (스크립트가 없으면 그냥 좌우로 넘겨 보는 줄로 남는다)
+   =========================================================== */
+(function () {
+  'use strict';
+
+  var SPEED = 46;                    // px/초 — 천천히 흘러간다
+
+  function setup(mq) {
+    var track = mq.querySelector('.mq-track');
+    if (!track || track.getAttribute('data-ready')) return;
+    var items = [].slice.call(track.children);
+    if (items.length < 2) return;    // 한 장뿐이면 흘릴 것이 없다
+
+    items.forEach(function (el) {
+      var c = el.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.setAttribute('tabindex', '-1');
+      track.appendChild(c);
+    });
+    track.setAttribute('data-ready', '1');
+
+    ['l', 'r'].forEach(function (side) {
+      var f = document.createElement('span');
+      f.className = 'mq-fade ' + side;
+      mq.appendChild(f);
+    });
+
+    function tune() {
+      var half = track.scrollWidth / 2;
+      if (half < 50) return;
+      mq.style.setProperty('--mq-dur', Math.round(half / SPEED) + 's');
+      mq.classList.add('is-on');
+    }
+    tune();
+    window.addEventListener('load', tune);
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(tune, 200); });
+    [].slice.call(track.querySelectorAll('img')).forEach(function (img) {
+      if (!img.complete) img.addEventListener('load', function () { clearTimeout(t); t = setTimeout(tune, 60); });
+    });
+  }
+
+  function init() {
+    [].slice.call(document.querySelectorAll('[data-mq]')).forEach(setup);
+  }
+  if (document.readyState !== 'loading') init();
+  else document.addEventListener('DOMContentLoaded', init);
+})();
+
+/* ===========================================================
+   2026-12-30 — 회사소개 · 사업분야 : 원형 노드가 하나씩 켜지는 모션을 보이게
+   탭 패널은 숨어 있다가 나타나므로, 숨은 동안 '켜짐'이 끝나 버려 모션이 보이지 않았다.
+   패널이 보이는 순간 껐다가 다시 켜서 순서대로 점등되는 것을 보여 준다.
+   =========================================================== */
+(function () {
+  'use strict';
+
+  function replay(panel) {
+    var ul = panel.querySelector('.biz-points');
+    if (!ul) return;
+    var items = [].slice.call(ul.querySelectorAll('li[data-rv]'));
+    if (!items.length) return;
+
+    ul.classList.add('rv-reset');                             // 되돌아가는 모습은 보이지 않게 잠깐 멈춘다
+    items.forEach(function (li) { li.classList.remove('in'); });
+    void ul.offsetWidth;                                      // 꺼진 상태를 한 번 그린다
+    ul.classList.remove('rv-reset');
+    void ul.offsetWidth;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        items.forEach(function (li) { li.classList.add('in'); });   // 여기서부터 순서대로 켜진다
+      });
+    });
+  }
+
+  function init() {
+    var panels = [].slice.call(document.querySelectorAll('.ab-panel')).filter(function (p) {
+      return p.querySelector('.biz-points li[data-rv]');
+    });
+    if (!panels.length) return;
+
+    panels.forEach(function (p) {
+      var was = p.classList.contains('on');
+      new MutationObserver(function () {
+        var now = p.classList.contains('on');
+        if (now && !was) replay(p);
+        was = now;
+      }).observe(p, { attributes: true, attributeFilter: ['class'] });
+      if (was) setTimeout(function () { replay(p); }, 300);   // 처음부터 열려 있는 탭
+    });
+  }
+  if (document.readyState !== 'loading') init();
+  else document.addEventListener('DOMContentLoaded', init);
+})();

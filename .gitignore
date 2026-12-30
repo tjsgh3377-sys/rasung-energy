@@ -16,6 +16,7 @@ _hosting-admin/backups/*
 
 # 개발용 미리보기 주석 (_dev) — 작업 메모라 올리지 않는다
 _dev/annotations.json
+_dev/annotations-archive/
 _dev/git-check.txt
 _dev/sync-status.json
 _dev/autosync.log
