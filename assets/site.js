@@ -655,3 +655,69 @@
     initAboutTabs();
   });
 })();
+
+/* ===========================================================
+   2026-12-30 — 제품 선택 카드(사회재난시스템) · 온라인 문의 접수 중지
+   (위쪽 기존 코드는 그대로 두고 아래에 덧붙였다)
+   =========================================================== */
+(function () {
+  'use strict';
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  // ---------------------------------------------------------------- 제품 선택 : 고른 항목의 내용만 보여 준다 (#sd1 ~ #sd5)
+  function initPicker() {
+    var body = document.querySelector('.sub-body[data-pk-group]');
+    if (!body) return;
+    var bar = body.querySelector('.pk');
+    var cards = [].slice.call(body.querySelectorAll('.pk-card[data-pk]'));
+    if (!bar || !cards.length) return;
+    var ids = cards.map(function (c) { return c.getAttribute('data-pk'); });
+
+    function show(id, scroll) {
+      if (ids.indexOf(id) < 0) id = ids[0];
+      body.setAttribute('data-pk', id);
+      cards.forEach(function (c) {
+        var on = c.getAttribute('data-pk') === id;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = c.offsetLeft - (bar.clientWidth - c.offsetWidth) / 2;
+      });
+      if (scroll) {
+        var top = bar.getBoundingClientRect().top + window.pageYOffset - 150;
+        window.scrollTo(0, Math.max(0, top));
+      }
+      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = c.getAttribute('data-pk');
+        if (history.replaceState) history.replaceState(null, '', '#' + id);
+        show(id, false);
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      var id = location.hash.slice(1);
+      if (ids.indexOf(id) >= 0) show(id, true);
+    });
+    var first = location.hash.slice(1);
+    var has = ids.indexOf(first) >= 0;
+    show(has ? first : ids[0], false);
+    if (has) setTimeout(function () { show(first, true); }, 80);     // 다른 페이지에서 #sd2 등으로 들어온 경우 선택 카드 위치로
+  }
+
+  // ---------------------------------------------------------------- 온라인 문의 : 메뉴 · 화면은 두고 작성과 전송만 막는다
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || !f.matches || !f.matches('.qform[data-closed]')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (window.__toast) window.__toast('온라인 문의 접수가 중지되었습니다. 전화(054-853-5696)로 문의해 주세요.');
+  }, true);
+
+  ready(initPicker);
+})();

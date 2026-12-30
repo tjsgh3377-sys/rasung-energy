@@ -17,15 +17,17 @@
 <header class="hdr" id="header">
   <div class="hdr-inner">
     <a class="brand" href="index.html" aria-label="에코폴 ECOPOLE 홈">
+      <span class="brand-kr" aria-hidden="true"><i>라</i><i>성</i><i>에</i><i>너</i><i>지</i></span>
       <img src="assets/logo_white.png" alt="ECOPOLE 에코폴 — 라성에너지(주)" class="brand-logo">
     </a>
     <nav class="gnb" aria-label="주 메뉴">
       <a href="index.html#products" class="gnb-top" data-sub="0">재난방재시스템</a>
       <a href="rescue-equipment.html" class="gnb-top" data-sub="1">재난구조장비</a>
       <a href="edu-system.html" class="gnb-top" data-sub="2">재난안전교육</a>
-      <a href="forest.html" class="gnb-top" data-sub="3">산림사업</a>
+      <a href="forest.html" class="gnb-top" data-sub="3">산림환경사업</a>
       <a href="about.html" class="gnb-top" data-sub="4">회사소개</a>
-      <a href="notice.html" class="gnb-top" data-sub="5">고객센터</a>
+      <a href="tech.html" class="gnb-top" data-sub="5">기술·홍보</a>
+      <a href="notice.html" class="gnb-top" data-sub="6">고객센터</a>
     </nav>
     <ul class="hdr-btn">
       <li class="hdr-user"><a href="login.html" class="hdr-ico hdr-login" aria-label="로그인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-3.8 4.3-5.5 8-5.5s6.8 1.7 8 5.5"/></svg></a></li>
@@ -35,11 +37,13 @@
   </div>
   <div class="hdr-gsnb">
     <div class="hdr-gsnb-in">
-      <nav data-sub="0" aria-label="재난방재시스템"><a href="village-alert.html">마을재난비상경보시스템</a><a href="quake-alert.html">지진경보시스템</a><a href="quake-evac.html">지진대피시스템</a><a href="ai-watch.html">AI감시시스템</a><a href="social-disaster.html">사회재난시스템</a></nav>
-      <nav data-sub="1" aria-label="재난구조장비"><a href="rescue-equipment.html#eq1">비상응급구조장비</a><a href="rescue-equipment.html#eq2">재난비상구조키트</a><a href="rescue-equipment.html#eq3">지진간이헬멧</a><a href="rescue-equipment.html#eq4">구호물자창고</a><a href="rescue-robot.html">재난구조로봇</a></nav>
+      <nav data-sub="0" aria-label="재난방재시스템"><a href="quake-alert.html">지진경보시스템</a><a href="quake-evac.html">지진대피시스템</a><a href="ai-watch.html">AI감시시스템</a><a href="social-disaster.html">사회재난시스템</a><a href="village-alert.html">재난방송관제시스템</a></nav>
+      <nav data-sub="1" aria-label="재난구조장비"><a href="rescue-robot.html">재난구조로봇</a><a href="rescue-equipment.html#eq1">비상응급구조장비</a><a href="rescue-equipment.html#eq2">재난비상구조키트</a><a href="rescue-equipment.html#eq3">지진간이헬멧</a><a href="rescue-equipment.html#eq4">구호물자창고</a><a href="rescue-equipment.html#eq5">AI 케어온</a></nav>
       <nav data-sub="2" aria-label="재난안전교육"><a href="edu-system.html">재난안전교육시스템</a><a href="edu-quake.html">지진안전교육프로그램</a><a href="edu-fire.html">화재안전교육프로그램</a></nav>
+      <nav data-sub="3" aria-label="산림환경사업"><a href="forest.html#fr1">한옥목재</a><a href="forest.html#fr2">지주목</a><a href="forest.html#fr3">재선충 방제</a></nav>
       <nav data-sub="4" aria-label="회사소개"><a href="about.html#about1">인사말</a><a href="about.html#about2">사업분야</a><a href="about.html#about3">연혁</a><a href="about.html#about5">인증ㆍ특허</a><a href="about.html#about6">오시는길</a></nav>
-      <nav data-sub="5" aria-label="고객센터"><a href="notice.html">공지사항</a><a href="qa.html">온라인문의</a><a href="as.html">A/S 문의</a><a href="index.html#cases">시공사례</a><a href="info.html">자료실</a></nav>
+      <nav data-sub="5" aria-label="기술·홍보"><a href="tech.html#pr1">시험 자료</a><a href="tech.html#pr2">기술 협력</a><a href="tech.html#pr3">전시회 참가</a></nav>
+      <nav data-sub="6" aria-label="고객센터"><a href="notice.html">공지사항</a><a href="qa.html">온라인문의</a><a href="as.html">A/S 문의</a><a href="cases.html">시공사례</a><a href="info.html">자료실</a></nav>
     </div>
   </div>
   <form class="hdr-search" role="search" onsubmit="return false">
@@ -119,7 +123,7 @@
           <li><a href="index.html#products">재난방재시스템</a></li>
           <li><a href="rescue-equipment.html">재난구조장비</a></li>
           <li><a href="edu-system.html">재난안전교육</a></li>
-          <li><a href="forest.html">산림사업</a></li>
+          <li><a href="forest.html">산림환경사업</a></li>
         </ul>
       </div>
       <div>
@@ -144,16 +148,19 @@
   <button type="button" class="close" id="drawerClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
   <ol class="drawer-menu">
     <li class="has-sub"><button type="button" class="d1" aria-expanded="false">재난방재시스템</button>
-      <div class="d2"><div class="d2-in"><a href="village-alert.html">마을재난비상경보시스템</a><a href="quake-alert.html">지진경보시스템</a><a href="quake-evac.html">지진대피시스템</a><a href="ai-watch.html">AI감시시스템</a><a href="social-disaster.html">사회재난시스템</a></div></div></li>
+      <div class="d2"><div class="d2-in"><a href="quake-alert.html">지진경보시스템</a><a href="quake-evac.html">지진대피시스템</a><a href="ai-watch.html">AI감시시스템</a><a href="social-disaster.html">사회재난시스템</a><a href="village-alert.html">재난방송관제시스템</a></div></div></li>
     <li class="has-sub"><button type="button" class="d1" aria-expanded="false">재난구조장비</button>
-      <div class="d2"><div class="d2-in"><a href="rescue-equipment.html#eq1">비상응급구조장비</a><a href="rescue-equipment.html#eq2">재난비상구조키트</a><a href="rescue-equipment.html#eq3">지진간이헬멧</a><a href="rescue-equipment.html#eq4">구호물자창고</a><a href="rescue-robot.html">재난구조로봇</a></div></div></li>
+      <div class="d2"><div class="d2-in"><a href="rescue-robot.html">재난구조로봇</a><a href="rescue-equipment.html#eq1">비상응급구조장비</a><a href="rescue-equipment.html#eq2">재난비상구조키트</a><a href="rescue-equipment.html#eq3">지진간이헬멧</a><a href="rescue-equipment.html#eq4">구호물자창고</a><a href="rescue-equipment.html#eq5">AI 케어온</a></div></div></li>
     <li class="has-sub"><button type="button" class="d1" aria-expanded="false">재난안전교육</button>
       <div class="d2"><div class="d2-in"><a href="edu-system.html">재난안전교육시스템</a><a href="edu-quake.html">지진안전교육프로그램</a><a href="edu-fire.html">화재안전교육프로그램</a></div></div></li>
-    <li><a class="d1" href="forest.html">산림사업</a></li>
+    <li class="has-sub"><button type="button" class="d1" aria-expanded="false">산림환경사업</button>
+      <div class="d2"><div class="d2-in"><a href="forest.html#fr1">한옥목재</a><a href="forest.html#fr2">지주목</a><a href="forest.html#fr3">재선충 방제</a></div></div></li>
     <li class="has-sub"><button type="button" class="d1" aria-expanded="false">회사소개</button>
       <div class="d2"><div class="d2-in"><a href="about.html#about1">인사말</a><a href="about.html#about2">사업분야</a><a href="about.html#about3">연혁</a><a href="about.html#about5">인증ㆍ특허</a><a href="about.html#about6">오시는길</a></div></div></li>
+    <li class="has-sub"><button type="button" class="d1" aria-expanded="false">기술·홍보</button>
+      <div class="d2"><div class="d2-in"><a href="tech.html#pr1">시험 자료</a><a href="tech.html#pr2">기술 협력</a><a href="tech.html#pr3">전시회 참가</a></div></div></li>
     <li class="has-sub"><button type="button" class="d1" aria-expanded="false">고객센터</button>
-      <div class="d2"><div class="d2-in"><a href="notice.html">공지사항</a><a href="qa.html">온라인문의</a><a href="as.html">A/S 문의</a><a href="index.html#cases">시공사례</a><a href="info.html">자료실</a></div></div></li>
+      <div class="d2"><div class="d2-in"><a href="notice.html">공지사항</a><a href="qa.html">온라인문의</a><a href="as.html">A/S 문의</a><a href="cases.html">시공사례</a><a href="info.html">자료실</a></div></div></li>
   </ol>
 </nav>
 

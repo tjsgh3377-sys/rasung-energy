@@ -1607,3 +1607,196 @@ body{line-height:1.56}
    ============================================================ */
 .sub-body > img,.sub-body > img.img-s,.sub-body > .sub-video{padding:0}
 .sub-body > img + img{border-top-color:var(--line)}
+
+/* ============================================================
+   2026-12-30 수정요청서 반영
+   로고 위 회사명 · 1차 메뉴 7개 · 제품 선택 카드 · KC 마크 · 나라장터 바로가기 · 제품 사양 표
+   기술·홍보 · 시공사례 지도/목록 · 온라인 문의 중지
+   ============================================================ */
+
+/* ---- 로고 : ECOPOLE 위에 '라성에너지' (헤더 높이는 그대로 — 늘어난 만큼 위아래 여백에서 뺀다) ---- */
+.hdr .brand{display:inline-flex;flex-direction:column;align-items:stretch;margin:-13px 0}
+.brand-kr{display:flex;justify-content:space-between;width:0;min-width:100%;margin:0 0 5px;padding:0 1px;box-sizing:border-box;
+  font-size:21px;font-weight:800;line-height:1;letter-spacing:0;color:#fff;white-space:nowrap}
+.brand-kr i{font-style:normal}
+@media(max-width:640px){
+  .hdr .brand{margin:-10px 0}
+  .brand-kr{margin-bottom:4px;font-size:17px}
+}
+
+/* ---- 1차 메뉴 7개(기술·홍보 추가) : 글자 크기는 그대로 두고 간격만 맞춘다 ---- */
+@media(max-width:1760px){.gnb-top:not(:last-child){margin-right:70px}}
+@media(max-width:1600px){.gnb-top:not(:last-child){margin-right:52px}}
+@media(max-width:1500px){.gnb-top:not(:last-child){margin-right:40px}}
+@media(max-width:1400px){.gnb-top:not(:last-child){margin-right:30px}}
+@media(max-width:1280px){.gnb-top:not(:last-child){margin-right:20px}}
+@media(max-width:1200px){.gnb-top{font-size:18px}.gnb-top:not(:last-child){margin-right:17px}}
+@media(max-width:1140px){.gnb-top{font-size:17px}.gnb-top:not(:last-child){margin-right:14px}}
+@media(max-width:1080px){.gnb-top{font-size:15.5px}.gnb-top:not(:last-child){margin-right:10px}}
+
+/* ---- 제품 선택 카드 (사회재난시스템 5개 항목 · AI감시시스템 안내) ---- */
+.sub-body .pk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);margin:clamp(24px,2.8vw,40px) 0 0;scroll-margin-top:150px}
+.sub-body .pk.pk-go{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--box-gap)}
+.pk-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:2px;color:var(--ink);
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.pk-card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--cyan);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .4s var(--ease)}
+.pk-img{position:relative;display:block;aspect-ratio:4 / 3;border-bottom:1px solid var(--line);overflow:hidden}
+.sub-body .pk-img img{position:absolute;left:10%;top:9%;width:80%;height:82%;max-width:none;margin:0;padding:0;border:0;border-radius:0;object-fit:contain;
+  transition:transform .9s cubic-bezier(.16,.84,.44,1)}
+.sub-body .pk-img.pk-photo img{left:0;top:0;width:100%;height:100%;object-fit:cover}
+.pk-t{display:block;padding:clamp(12px,1.4vw,18px) clamp(12px,1.4vw,20px)}
+.pk-t b{display:block;font-size:1.06rem;font-weight:700;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.pk-t i{display:block;margin-top:4px;font-size:.86rem;font-style:normal;line-height:1.4;color:var(--muted);word-break:keep-all}
+.pk-card.on{border-color:var(--cyan)}
+.pk-card.on::before{transform:scaleX(1)}
+.pk-card.on .pk-t b{color:var(--cyan-strong)}
+@media (hover:hover){
+  .pk-card:hover{border-color:var(--cyan)}
+  .pk-card:hover .pk-img img{transform:scale(1.05)}
+}
+/* 고른 항목만 보인다 (스크립트가 꺼져 있으면 전부 차례로 보인다) */
+.sub-body[data-pk="sd1"] > [data-g]:not([data-g="sd1"]),
+.sub-body[data-pk="sd2"] > [data-g]:not([data-g="sd2"]),
+.sub-body[data-pk="sd3"] > [data-g]:not([data-g="sd3"]),
+.sub-body[data-pk="sd4"] > [data-g]:not([data-g="sd4"]),
+.sub-body[data-pk="sd5"] > [data-g]:not([data-g="sd5"]){display:none}
+.sub-body[data-pk-group] > h2[id]{scroll-margin-top:150px}
+@media(max-width:860px){
+  .sub-body .pk{display:flex;gap:10px;margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut) * -1);padding:2px var(--gut) 6px;overflow-x:auto;
+    scroll-snap-type:x proximity;scroll-padding:0 var(--gut);scrollbar-width:none}
+  .sub-body .pk::-webkit-scrollbar{display:none}
+  .sub-body .pk .pk-card{flex:0 0 min(40%,190px);scroll-snap-align:start}
+  .sub-body .pk.pk-go{display:grid;grid-template-columns:1fr;margin-left:0;margin-right:0;padding:0;overflow:visible}
+  .sub-body .pk.pk-go .pk-card{flex-direction:row;align-items:center}
+  .sub-body .pk.pk-go .pk-img{flex:0 0 34%;border-bottom:0;border-right:1px solid var(--line)}
+}
+
+/* ---- 제품 카드 변형 : 1개 / 2개 ---- */
+.sub-body .eq-grid.eq-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sub-body .eq-grid.eq-one{grid-template-columns:minmax(0,1fr)}
+.eq-one .eq-card{flex-direction:row}
+.eq-one .eq-img{flex:0 0 min(40%,420px);border-bottom:0;border-right:1px solid var(--line)}
+.eq-one .eq-body{justify-content:center}
+.eq-one .eq-meta{margin-top:14px}
+.eq-link{display:block}
+@media(max-width:640px){
+  .sub-body .eq-grid.eq-two{grid-template-columns:1fr}
+  .eq-one .eq-card{flex-direction:column}
+  .eq-one .eq-img{flex:0 0 auto;border-right:0;border-bottom:1px solid var(--line)}
+}
+
+/* ---- KC 마크 : 제품 사진 오른쪽 위, 크기 · 위치 통일 (제품을 가리지 않는 모서리) ---- */
+.sub-body .eq-img img.kc{left:auto;right:clamp(10px,1.2vw,16px);top:clamp(10px,1.2vw,16px);width:auto;height:clamp(28px,2.6vw,36px);
+  object-fit:contain;transform:none !important;transition:none;pointer-events:none}
+
+/* ---- 나라장터 종합쇼핑몰 바로가기 (모델별) ---- */
+.g2b-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.g2b{display:inline-flex;align-items:center;gap:8px;padding:10px 12px 10px 14px;border:1px solid var(--line-2);border-radius:2px;background:#fff;
+  font-size:.86rem;line-height:1.3;color:var(--body);transition:border-color .25s,color .25s,background .25s}
+.sub-body .eq-body .g2b b,.g2b b{display:inline;font-size:inherit;font-weight:700;letter-spacing:0;color:var(--cyan-strong)}
+.g2b svg{width:15px;height:15px;flex:0 0 auto;color:var(--cyan)}
+.g2b:hover{border-color:var(--cyan);background:var(--cyan-soft);color:var(--ink)}
+
+/* ---- 제품 사양 표 ---- */
+.spec-scroll{margin:0 0 var(--box-gap);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.spec-scroll + .spec-scroll{margin-top:calc(var(--box-gap) * -.35)}
+.spec-tbl{width:100%;min-width:720px;border-collapse:collapse;border-top:2px solid var(--navy);font-size:.94rem;line-height:1.5;color:var(--body)}
+.spec-tbl.spec-c4{min-width:620px}
+.spec-tbl.spec-c3{min-width:520px}
+.spec-tbl caption{caption-side:top;padding:0 0 12px;text-align:left;font-size:1.06rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.spec-tbl caption span{margin-left:8px;font-size:.88rem;font-weight:500;color:var(--muted)}
+.spec-tbl th,.spec-tbl td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;word-break:keep-all}
+.spec-tbl thead th{background:var(--bg-soft);font-size:.9rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.spec-tbl .sp-m{border-right:1px solid var(--line);background:#fff;font-weight:700;color:var(--cyan-strong);white-space:nowrap}
+.spec-tbl .sp-g{font-weight:600;color:var(--ink)}
+.spec-tbl thead th:first-child{width:150px}
+.spec-tbl.spec-c3 thead th:nth-child(2){width:230px}
+.spec-tbl.spec-c5 thead th:nth-child(2),.spec-tbl.spec-c4 thead th:nth-child(2){width:150px}
+.spec-tbl tbody tr:last-child > *{border-bottom-color:var(--line-2)}
+
+/* ---- 산림환경사업 : 세로 영상 ---- */
+.sub-body > .sub-video.is-portrait{width:min(100%,400px);margin-left:auto;margin-right:auto}
+
+/* ---- 기술·홍보 : 영상 · 사진 ---- */
+.sub-body .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin:clamp(22px,2.4vw,32px) 0 clamp(12px,1.6vw,22px)}
+.mgrid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.mgrid video{display:block;width:100%;aspect-ratio:16 / 9;background:var(--navy-deep)}
+.mgrid figcaption{padding:12px 16px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.sub-body .pgrid,.sub-body .pgal{columns:3;column-gap:clamp(12px,1.6vw,22px);margin:clamp(12px,1.6vw,22px) 0 var(--box-gap)}
+.sub-body h3 + .pgal,.sub-body h3 + .pgrid{margin-top:clamp(22px,2.4vw,32px)}
+.pgrid a,.pgal a{display:block;margin:0 0 clamp(12px,1.6vw,22px);border:1px solid var(--line);border-radius:2px;overflow:hidden;break-inside:avoid;background:var(--bg-soft)}
+.sub-body .pgrid img,.sub-body .pgal img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0;transition:transform .9s cubic-bezier(.16,.84,.44,1)}
+.sub-body .pgrid.pgrid-one{columns:1;max-width:820px;margin-bottom:12px}
+.sub-body .pgrid.pgrid-one a{margin-bottom:0}
+.sub-body .pcap{margin:0 0 var(--box-gap);font-size:.92rem;color:var(--muted)}
+@media (hover:hover){.pgrid a:hover img,.pgal a:hover img{transform:scale(1.04)}}
+@media(max-width:760px){
+  .sub-body .mgrid{grid-template-columns:1fr}
+  .sub-body .pgrid,.sub-body .pgal{columns:2}
+  .sub-body .pgrid.pgrid-one{columns:1}
+}
+
+/* ---- 시공사례 : 설치 지역 지도 + 목록 ---- */
+.sub-body .cs-map{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:center;
+  margin:var(--box-gap) 0;padding:var(--box-pad);background:var(--bg-soft);border:1px solid var(--line);border-radius:2px}
+.cs-map-fig{background:#fff;border:1px solid var(--line);border-radius:2px}
+.cs-map-svg{display:block;width:100%;height:auto}
+.cs-map-svg .m-etc{fill:#eef1f6;stroke:#fff;stroke-width:1.2;stroke-linejoin:round}
+.cs-map-svg .m-gb{fill:var(--cyan-soft);fill-rule:evenodd;stroke:var(--cyan);stroke-width:1.3;stroke-linejoin:round}
+.cs-map-svg text{font-family:inherit}
+.cs-map-svg .m-prov{font-size:13px;font-weight:500;fill:var(--muted);text-anchor:middle}
+.cs-map-svg .m-prov-gb{font-size:15px;font-weight:700;fill:var(--cyan-strong);opacity:.75}
+.cs-map-svg .m-sea{letter-spacing:.4em;fill:var(--muted-2)}
+.cs-map-svg .m-dot{fill:var(--navy);stroke:#fff;stroke-width:2}
+.cs-map-svg .m-pulse{fill:var(--cyan);opacity:.3;transform-box:fill-box;transform-origin:50% 50%}
+.cs-map-svg .m-city{font-size:17px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.cs-map-svg .m-org{font-size:12.5px;font-weight:500;fill:var(--body);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.cs-map-svg .m-inset-bg{fill:#fff;stroke:var(--line-2)}
+.cs-map-svg .m-in-kr{fill:#dbe1ec}
+.cs-map-svg .m-in-gb{fill:var(--cyan)}
+@media (prefers-reduced-motion:no-preference){
+  .cs-map-svg .m-pulse{animation:csPulse 2.6s cubic-bezier(.16,.84,.44,1) infinite;animation-delay:calc(var(--i,0) * .35s)}
+}
+@keyframes csPulse{0%{transform:scale(.7);opacity:.45}70%,100%{transform:scale(2.6);opacity:0}}
+.sub-body .cs-map-list{margin:0;border-top:2px solid var(--navy)}
+.sub-body .cs-map-list li{display:flex;align-items:baseline;gap:16px;margin:0;padding:16px 4px;border-bottom:1px solid var(--line-2);font-size:1rem}
+.sub-body .cs-map-list li::before{display:none}
+.cs-map-list b{flex:0 0 3.2em;font-size:1.08rem;font-weight:700;color:var(--cyan-strong)}
+.cs-map-list span{color:var(--ink);font-weight:500;word-break:keep-all}
+.cs-tbl td,.cs-tbl th{text-align:center}
+.cs-tbl .c-org{text-align:left;font-weight:600;color:var(--ink)}
+.cs-tbl .c-no{width:64px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cs-tbl .c-model b{font-weight:700;color:var(--cyan-strong)}
+.cs-tbl .k{display:inline-block;min-width:4.2em;padding:3px 10px;border-radius:2px;background:var(--bg-soft);font-size:.84rem;font-weight:600;color:var(--body)}
+.cs-tbl .k-q{background:var(--cyan-soft);color:var(--cyan-strong)}
+@media(max-width:860px){
+  .sub-body .cs-map{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .cs-map-svg .m-org{display:none}
+  .cs-map-svg .m-city{font-size:27px;stroke-width:6px}
+  .cs-map-svg .m-prov{font-size:20px}
+  .cs-map-svg .m-prov-gb{font-size:23px}
+  .cs-map-svg .m-dot{r:9px}
+}
+
+/* ---- 온라인 문의 : 접수 중지 ---- */
+.sub-body .qa-closed{margin:clamp(20px,2.4vw,30px) 0 clamp(18px,2vw,26px);padding:18px 22px;background:var(--cyan-soft);border-left:3px solid var(--cyan);
+  font-size:1rem;color:var(--ink)}
+.qa-closed b{display:block;margin-bottom:4px;font-size:1.06rem;font-weight:700}
+.qform.is-closed .row .lbl,.qform.is-closed .agree{color:var(--muted)}
+.qform.is-closed .req{color:var(--muted-2)}
+.qform.is-closed input:disabled,.qform.is-closed textarea:disabled{background:var(--bg-soft);border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.qform.is-closed input:disabled::placeholder,.qform.is-closed textarea:disabled::placeholder{color:var(--muted-2)}
+.qform.is-closed .btn:disabled{background:var(--line-2);color:#fff;cursor:not-allowed;transform:none}
+
+/* ---- 인증·특허 : KC 인증 ---- */
+.sub-body .kc-reg{margin:clamp(44px,5vw,68px) 0 0}
+.sub-body .kc-reg h3{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:700;color:var(--ink)}
+.sub-body .kc-reg h3 img{display:block;width:auto;height:30px;margin:0;padding:0;border:0;border-radius:0}
+.sub-body .kc-reg .kc-note{margin:8px 0 18px;font-size:.95rem;color:var(--muted)}
+.kc-tbl{min-width:560px}
+.kc-tbl td b{font-weight:700;color:var(--ink)}
+.kc-tbl .na{color:var(--muted-2)}
+.kc-reg .spec-scroll{margin-bottom:0}

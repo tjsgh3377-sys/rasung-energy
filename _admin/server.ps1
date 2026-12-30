@@ -224,7 +224,7 @@ function Save-Json($path, $obj) {
 # 이 사이트는 루트의 HTML 파일이 곧 페이지다. (조각 · 빌드 구조가 없다)
 $PAGE_DEFS = @(
 	@('index.html', '메인 (홈)', '메인'),
-	@('village-alert.html', '마을재난비상경보시스템', '재난방재시스템'),
+	@('village-alert.html', '재난방송관제시스템', '재난방재시스템'),
 	@('quake-alert.html', '지진경보시스템', '재난방재시스템'),
 	@('quake-evac.html', '지진대피시스템', '재난방재시스템'),
 	@('ai-watch.html', 'AI감시시스템', '재난방재시스템'),
@@ -234,12 +234,14 @@ $PAGE_DEFS = @(
 	@('edu-system.html', '재난안전교육시스템', '재난안전교육'),
 	@('edu-quake.html', '지진안전교육프로그램', '재난안전교육'),
 	@('edu-fire.html', '화재안전교육프로그램', '재난안전교육'),
-	@('forest.html', '산림사업', '산림사업'),
+	@('forest.html', '산림환경사업', '산림환경사업'),
 	@('about.html', '회사소개', '회사소개'),
+	@('tech.html', '기술·홍보', '기술·홍보'),
 	@('notice.html', '공지사항', '고객센터'),
 	@('info.html', '자료실', '고객센터'),
 	@('qa.html', '온라인문의', '고객센터'),
-	@('as.html', 'A/S문의', '고객센터')
+	@('as.html', 'A/S문의', '고객센터'),
+	@('cases.html', '시공사례', '고객센터')
 )
 function Get-PageList {
 	$list = New-Object System.Collections.ArrayList

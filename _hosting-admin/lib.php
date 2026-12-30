@@ -190,7 +190,7 @@ function prune_backups($keep = 300) {
 function page_defs() {
 	return array(
 		array('index.html', '메인 (홈)', '메인'),
-		array('village-alert.html', '마을재난비상경보시스템', '재난방재시스템'),
+		array('village-alert.html', '재난방송관제시스템', '재난방재시스템'),
 		array('quake-alert.html', '지진경보시스템', '재난방재시스템'),
 		array('quake-evac.html', '지진대피시스템', '재난방재시스템'),
 		array('ai-watch.html', 'AI감시시스템', '재난방재시스템'),
@@ -200,12 +200,14 @@ function page_defs() {
 		array('edu-system.html', '재난안전교육시스템', '재난안전교육'),
 		array('edu-quake.html', '지진안전교육프로그램', '재난안전교육'),
 		array('edu-fire.html', '화재안전교육프로그램', '재난안전교육'),
-		array('forest.html', '산림사업', '산림사업'),
+		array('forest.html', '산림환경사업', '산림환경사업'),
 		array('about.html', '회사소개', '회사소개'),
+		array('tech.html', '기술·홍보', '기술·홍보'),
 		array('notice.html', '공지사항', '고객센터'),
 		array('info.html', '자료실', '고객센터'),
 		array('qa.html', '온라인문의', '고객센터'),
 		array('as.html', 'A/S문의', '고객센터'),
+		array('cases.html', '시공사례', '고객센터'),
 	);
 }
 function page_list() {
